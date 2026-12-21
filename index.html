@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopTraidzMod67 - NEON</title>
+  <title>ShopTraidzMod67 - NEON + CHAT STORE</title>
   <style>
     :root {
       --bg: #05050d;
-      --card-bg: rgba(16, 18, 38, 0.85);
+      --card-bg: rgba(16, 18, 38, 0.88);
       --cyan: #00f0ff;
       --magenta: #ff00d4;
       --yellow: #ffe600;
@@ -42,9 +42,9 @@
       z-index: 0;
     }
 
-    .container { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
+    .container { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; }
 
-    header { text-align: center; margin-bottom: 28px; }
+    header { text-align: center; margin-bottom: 24px; }
 
     .title {
       font-size: clamp(2rem, 5vw, 3.2rem);
@@ -58,26 +58,42 @@
 
     .subtitle { margin-top: 8px; color: #b7c8e8; font-size: 0.95rem; }
 
+    .auth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(13, 16, 36, 0.92);
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      font-size: 0.86rem;
+      color: #d6e4ff;
+    }
+
+    .auth-pill .role-admin { color: var(--yellow); font-weight: 800; }
+
     .top-bar {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 14px;
     }
 
     .btn-outline {
       display: inline-block;
       text-decoration: none;
-      background: rgba(15, 20, 45, 0.8);
+      background: rgba(15, 20, 45, 0.85);
       color: var(--cyan);
       border: 1px solid var(--cyan);
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 700;
       transition: 0.2s;
       box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+      font-size: 0.88rem;
     }
 
     .btn-outline:hover {
@@ -86,11 +102,26 @@
       box-shadow: 0 0 20px var(--cyan);
     }
 
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 14px;
+      background: rgba(13, 16, 36, 0.78);
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      font-size: 0.92rem;
+      color: #cde0ff;
+    }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
       gap: 18px;
-      margin-top: 24px;
+      margin-top: 18px;
     }
 
     .card {
@@ -103,21 +134,16 @@
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(8px);
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 16px;
-      box-shadow: inset 0 0 18px rgba(0, 240, 255, 0.12);
-      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     .card:hover {
-      transform: translateY(-6px);
+      transform: translateY(-5px);
       border-color: var(--magenta);
-      box-shadow: 0 0 22px rgba(255, 0, 212, 0.45), 0 0 8px rgba(0, 240, 255, 0.4);
+      box-shadow: 0 0 22px rgba(255, 0, 212, 0.4), 0 0 8px rgba(0, 240, 255, 0.35);
     }
 
     .badge {
@@ -128,7 +154,7 @@
       border-radius: 999px;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       background: rgba(0, 240, 255, 0.14);
       border: 1px solid var(--cyan);
       color: var(--cyan);
@@ -137,30 +163,37 @@
     .badge.vip { border-color: var(--yellow); color: var(--yellow); background: rgba(255, 230, 0, 0.12); }
     .badge.hot { border-color: var(--magenta); color: var(--magenta); background: rgba(255, 0, 212, 0.14); }
 
-    .card h3 { font-size: 1.05rem; margin-bottom: 10px; line-height: 1.4; color: #fff; }
+    .card h3 { font-size: 1.06rem; margin-bottom: 4px; line-height: 1.35; color: #fff; }
+    .cat { font-size: 0.8rem; color: #9cb0d4; margin-bottom: 8px; }
 
     .price {
-      font-size: 1.4rem;
+      font-size: 1.38rem;
       font-weight: 900;
       color: var(--yellow);
-      text-shadow: 0 0 10px rgba(255, 230, 0, 0.45);
-      margin-bottom: 14px;
+      text-shadow: 0 0 10px rgba(255, 230, 0, 0.4);
     }
 
-    .locked-info {
+    .acc-meta {
       background: rgba(0, 0, 0, 0.45);
-      border: 1px dashed rgba(255, 255, 255, 0.25);
+      border: 1px dashed rgba(0, 240, 255, 0.28);
       border-radius: 10px;
       padding: 10px;
-      font-size: 0.86rem;
-      color: #9cb0d4;
-      text-align: center;
+      font-size: 0.84rem;
+      color: #c8d8f6;
+      line-height: 1.5;
+    }
+
+    .acc-meta.bought {
+      border-style: solid;
+      border-color: var(--green);
+      background: rgba(0, 255, 157, 0.08);
+      color: var(--green);
     }
 
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 12, 0.82);
+      background: rgba(3, 4, 12, 0.84);
       backdrop-filter: blur(6px);
       display: none;
       align-items: center;
@@ -173,15 +206,18 @@
 
     .modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 460px;
       background: #0d1024;
       border: 1px solid var(--cyan);
       border-radius: 18px;
       padding: 24px;
       box-shadow: 0 0 32px rgba(0, 240, 255, 0.35), 0 0 14px rgba(255, 0, 212, 0.25);
       position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
     }
 
+    .modal.wide { max-width: 840px; }
     .modal.shake { animation: shake 0.32s ease; }
 
     @keyframes shake {
@@ -201,8 +237,20 @@
       cursor: pointer;
     }
 
-    .modal h2 { font-size: 1.25rem; color: var(--cyan); margin-bottom: 6px; padding-right: 28px; }
-    .note { font-size: 0.82rem; color: var(--yellow); margin-bottom: 14px; }
+    .modal h2 { font-size: 1.2rem; color: var(--cyan); margin-bottom: 6px; padding-right: 28px; }
+    .note { font-size: 0.82rem; color: var(--yellow); margin-bottom: 12px; }
+
+    .warn-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 42, 95, 0.6);
+      background: rgba(255, 42, 95, 0.1);
+      color: #ffd5df;
+      font-size: 0.81rem;
+      line-height: 1.45;
+    }
+
     label { display: block; font-size: 0.85rem; color: #c7d6f5; margin: 10px 0 4px; }
 
     select, input {
@@ -237,10 +285,18 @@
       color: #05050d;
       background: linear-gradient(90deg, var(--cyan), var(--magenta));
       box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
-      transition: 0.2s;
     }
 
-    .btn-primary:hover { filter: brightness(1.12); transform: scale(1.01); }
+    .btn-danger {
+      background: rgba(255, 42, 95, 0.16);
+      color: var(--red);
+      border: 1px solid var(--red);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 0.82rem;
+    }
 
     .result-box {
       margin-top: 14px;
@@ -249,6 +305,8 @@
       border: 1px solid var(--green);
       background: rgba(0, 255, 157, 0.08);
       display: none;
+      font-size: 0.88rem;
+      line-height: 1.5;
     }
 
     .result-box.show { display: block; }
@@ -259,23 +317,133 @@
       align-items: center;
       gap: 8px;
       margin-top: 6px;
-      font-size: 0.92rem;
     }
 
     .copy-btn {
       background: var(--cyan);
       color: #05050d;
       border: none;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 6px;
       font-weight: 700;
       cursor: pointer;
       font-size: 0.78rem;
     }
 
+    .tabs { display: flex; gap: 8px; margin: 10px 0 14px; }
+    .tab-btn {
+      flex: 1;
+      padding: 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      background: #070916;
+      color: #b7c8e8;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: rgba(0, 240, 255, 0.18); color: var(--cyan); border-color: var(--cyan); }
+
+    .chat-layout {
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 12px;
+      margin-top: 12px;
+      min-height: 360px;
+    }
+
+    @media (max-width: 680px) { .chat-layout { grid-template-columns: 1fr; } }
+
+    .thread-list {
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 12px;
+      padding: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 380px;
+      overflow-y: auto;
+      background: rgba(7, 9, 22, 0.75);
+    }
+
+    .thread-item {
+      text-align: left;
+      padding: 9px 10px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: rgba(255, 255, 255, 0.03);
+      color: #dce8ff;
+      cursor: pointer;
+      font-size: 0.82rem;
+    }
+
+    .thread-item.active, .thread-item:hover {
+      border-color: var(--cyan);
+      background: rgba(0, 240, 255, 0.12);
+    }
+
+    .chat-panel {
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      background: rgba(7, 9, 22, 0.75);
+    }
+
+    .messages {
+      flex: 1;
+      max-height: 290px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding-right: 4px;
+    }
+
+    .bubble {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      line-height: 1.45;
+      border: 1px solid rgba(0, 240, 255, 0.22);
+      background: rgba(16, 22, 48, 0.9);
+    }
+
+    .bubble.card-msg { border-color: var(--yellow); background: rgba(255, 230, 0, 0.08); }
+    .bubble.admin-msg { border-color: var(--magenta); background: rgba(255, 0, 212, 0.1); }
+    .bubble .meta { font-size: 0.72rem; color: #9cb0d4; margin-bottom: 3px; }
+
+    .acc-box {
+      margin-top: 6px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(0, 255, 157, 0.08);
+      border: 1px solid rgba(0, 255, 157, 0.45);
+      font-size: 0.8rem;
+      color: var(--green);
+    }
+
+    .card-mask {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--yellow);
+    }
+
+    .chat-send { display: flex; gap: 8px; margin-top: 10px; }
+    .chat-send input { flex: 1; }
+    .chat-send button {
+      padding: 0 16px;
+      border-radius: 10px;
+      border: none;
+      background: var(--cyan);
+      color: #05050d;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
     .history-list {
       margin-top: 12px;
-      max-height: 220px;
+      max-height: 280px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -289,38 +457,65 @@
       padding: 10px;
       font-size: 0.85rem;
     }
-
-    .demo-warn { margin-top: 10px; font-size: 0.78rem; color: #8ea4cc; line-height: 1.4; }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
       <div class="title">ShopTraidzMod67</div>
-      <div class="subtitle">Giao diện Demo Neon Cyberpunk • Cứ Mua Acc của Shop Thôi HẹHẹ</div>
+      <div class="subtitle">Giao diện Demo Neon Cyberpunk • Lưu Thẻ &amp; Tài Khoản Kiểu Chat</div>
+      <div class="auth-pill" id="sessionBar">Tài khoản: <strong>guest</strong> • Chưa đăng nhập</div>
       <div class="top-bar">
+        <button class="btn-outline" type="button" id="btnAuth">👤 Đăng Nhập / Đăng Ký</button>
+        <button class="btn-outline" type="button" id="btnChat">💬 Hộp lịch sử Lưu Trữ</button>
         <a class="btn-outline" href="https://traidz.github.io/chat" target="_blank" rel="noopener noreferrer">Liên Hệ Qua Chat</a>
         <a class="btn-outline" href="https://meows.vn" target="_blank" rel="noopener noreferrer">Hoặc Meows.vn Cũng đc =))</a>
-        <button class="btn-outline" onclick="openAdminModal()">🔒 Xem Lịch Sử Demo (Admin)</button>
+        <button class="btn-outline" type="button" id="btnAdmin">🔒 Admin TraiDZ</button>
       </div>
     </header>
+
+    <div class="section-head">
+      <span id="accCountLabel">Đang hiển thị 9 tài khoản</span>
+      <span>Bắt buộc đăng nhập để mua • Không dùng thẻ qua dịch vụ khác</span>
+    </div>
 
     <div class="grid" id="accGrid"></div>
   </div>
 
+  <!-- Auth Modal -->
+  <div class="overlay" id="authOverlay">
+    <div class="modal" id="authModal">
+      <button class="close-btn" type="button" id="closeAuth">&times;</button>
+      <h2>Tài Khoản Chat Shop</h2>
+      <div class="note" id="authNote">Đăng ký hoặc đăng nhập để lưu lịch sử nạp thẻ và mở khóa tài khoản.</div>
+      <div class="tabs">
+        <button class="tab-btn active" type="button" id="tabLogin">Đăng nhập</button>
+        <button class="tab-btn" type="button" id="tabRegister">Đăng ký</button>
+      </div>
+      <label for="authUser">Tên đăng nhập (username)</label>
+      <input type="text" id="authUser" placeholder="Nhập tên đăng nhập..." />
+      <label for="authPass">Mật khẩu</label>
+      <input type="password" id="authPass" placeholder="Nhập mật khẩu..." />
+      <div class="msg" id="authMsg"></div>
+      <button class="btn-primary" type="button" id="authSubmitBtn">ĐĂNG NHẬP</button>
+      <div id="logoutWrap" style="display:none; margin-top:10px;">
+        <button class="btn-danger" type="button" id="logoutBtn" style="width:100%;">Đăng xuất tài khoản hiện tại</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pay Modal -->
   <div class="overlay" id="payOverlay">
     <div class="modal" id="payModal">
-      <button class="close-btn" onclick="closePayModal()">&times;</button>
+      <button class="close-btn" type="button" id="closePay">&times;</button>
       <h2 id="modalTitle">Mở khóa tài khoản</h2>
-      <div class="note" id="modalPriceNote">Yêu cầu: 50K • Xác Minh Phải Chịu !!!!</div>
-
+      <div class="note" id="modalPriceNote">Yêu cầu: 50K • Seri &amp; Mã thẻ sẽ lưu vào luồng chat</div>
       <label for="telco">Loại thẻ (kiểm tra định dạng)</label>
       <select id="telco">
         <option value="viettel">Viettel (Seri 11/14 số • Mã 13/15 số)</option>
         <option value="mobifone">Mobifone (Seri 15 số • Mã 12 số)</option>
         <option value="vinaphone">Vinaphone (Seri 14 số • Mã 14 số)</option>
       </select>
-
       <label for="amount">Mệnh giá</label>
       <select id="amount">
         <option value="50000">50.000đ</option>
@@ -329,203 +524,588 @@
         <option value="400000">400.000đ</option>
         <option value="500000">500.000đ</option>
       </select>
-
-      <label for="seri">Số Seri (chỉ nhập số)</label>
-      <input type="text" id="seri" inputmode="numeric" placeholder="Ví dụ: 10001234567" maxlength="15" />
-
-      <label for="code">Mã thẻ (chỉ nhập số)</label>
-      <input type="text" id="code" inputmode="numeric" placeholder="Ví dụ: 1234567890123" maxlength="15" />
-
+      <label for="seri">Số Seri (chỉ nhập số • sẽ ẩn ngay sau khi gửi)</label>
+      <input type="text" id="seri" inputmode="numeric" placeholder="Nhập số seri..." maxlength="15" />
+      <label for="code">Mã thẻ (chỉ nhập số • sẽ ẩn ngay sau khi gửi)</label>
+      <input type="text" id="code" inputmode="numeric" placeholder="Nhập mã thẻ..." maxlength="15" />
+      <div class="warn-box">
+        ⚠️ <strong>Lưu ý quan trọng:</strong> Vui lòng <strong>không sử dụng thẻ này cho các dịch vụ hoặc mục đích khác</strong> sau khi gửi, để shop có thể kiểm tra và sử dụng thẻ hợp lệ.
+      </div>
       <div class="msg" id="payMsg"></div>
-
-      <button class="btn-primary" onclick="verifyDemo()">XÁC NHẬN &amp; MỞ KHÓA (DEMO)</button>
-
+      <button class="btn-primary" type="button" id="verifyBtn">XÁC NHẬN &amp; LƯU VÀO CHAT</button>
       <div class="result-box" id="resultBox">
-        <div style="color:var(--green); font-weight:800; margin-bottom:6px;">✅ Định dạng hợp lệ (Demo)!</div>
+        <div style="color:var(--green); font-weight:800; margin-bottom:6px;">✅ Tài khoản &amp; mật khẩu:</div>
         <div class="copy-row">
           <span>TK: <strong id="resUser"></strong></span>
-          <button class="copy-btn" onclick="copyText('resUser')">Copy</button>
+          <button class="copy-btn" type="button" data-copy="resUser">Copy</button>
         </div>
         <div class="copy-row">
           <span>MK: <strong id="resPass"></strong></span>
-          <button class="copy-btn" onclick="copyText('resPass')">Copy</button>
+          <button class="copy-btn" type="button" data-copy="resPass">Copy</button>
         </div>
-      </div>
-
-      <div class="demo-warn">
-        * Visual chạy trên trình duyệt qua Meows.vn / Chạy qua app thì &lt;/&gt; developer dễ bị lỗi :((
+        <div style="color:var(--yellow); font-size:0.8rem; margin-top:8px;">🔒 Số seri &amp; mã thẻ đã được ẩn (chỉ Admin mới xem được).</div>
+        <div style="color:#ffd5df; font-size:0.8rem; margin-top:4px;">⚠️ Nhắc lại: Vui lòng <strong>không sử dụng thẻ này cho mục đích hoặc dịch vụ khác</strong>.</div>
+        <button class="copy-btn" type="button" id="openSavedThreadBtn" style="margin-top:10px; width:100%;">Mở luồng chat vừa lưu</button>
       </div>
     </div>
   </div>
 
+  <!-- Chat Modal -->
+  <div class="overlay" id="chatOverlay">
+    <div class="modal wide" id="chatModal">
+      <button class="close-btn" type="button" id="closeChat">&times;</button>
+      <h2>💬 Hệ Thống Lưu Trữ &amp; Thẻ</h2>
+      <div class="note" id="chatScopeNote">Đang xem hội thoại của bạn</div>
+      <div class="chat-layout">
+        <div class="thread-list" id="threadList"></div>
+        <div class="chat-panel">
+          <div class="messages" id="chatMessages"></div>
+          <div class="chat-send">
+            <input type="text" id="chatInput" placeholder="Nhắn tin vào luồng lưu trữ..." />
+            <button type="button" id="sendChatBtn">Gửi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Modal -->
   <div class="overlay" id="adminOverlay">
-    <div class="modal" id="adminModal">
-      <button class="close-btn" onclick="closeAdminModal()">&times;</button>
-      <h2>Tất cả Link Liên Hệ Và TK đã mua ở đây Mã là : admin1234</h2>
+    <div class="modal wide" id="adminModal">
+      <button class="close-btn" type="button" id="closeAdmin">&times;</button>
+      <h2>Admin TraiDZ • Toàn Bộ Thẻ &amp; Tài Khoản Đã Lưu</h2>
       <div id="adminLockView">
-        <label for="adminCode">Nhập mã Admin để xem dữ liệu mẫu</label>
-        <input type="password" id="adminCode" placeholder="Nhập mã code..." />
+        <div class="note">Số seri và mã thẻ bị ẩn. Vui lòng nhập mã quyền Admin để xem.</div>
+        <label for="adminCode">Mã Admin</label>
+        <input type="password" id="adminCode" placeholder="••••••••" />
         <div class="msg" id="adminMsg"></div>
-        <button class="btn-primary" onclick="unlockAdmin()">MỞ KHÓA</button>
+        <button class="btn-primary" type="button" id="unlockAdminBtn">MỞ KHÓA QUYỀN ADMIN</button>
       </div>
       <div id="adminContentView" style="display:none;">
-        <div class="msg ok" style="margin-top:4px;">Đã mở khóa dữ liệu mẫu cố định (mock data)</div>
-        <div class="history-list" id="mockHistoryList"></div>
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+          <div class="msg ok" style="margin-top:0;">👑 Đã mở khóa quyền Admin</div>
+          <button class="btn-danger" type="button" id="clearCardsBtn">Xóa dữ liệu thẻ/chat đã lưu</button>
+        </div>
+        <div class="history-list" id="adminCardList"></div>
       </div>
     </div>
   </div>
 
   <script>
-    const ACCOUNTS = [
-      { id: 1, title: "Acc Cơ Bản #1", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "qcstone19", pass: "1 2 3 4 5" },
-      { id: 2, title: "Random Acc #2", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "tentaodaynay1", pass: "ffdz123ff" },
-      { id: 3, title: "Random Acc #3", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "COSMICPOPPY770770", pass: "lovuong67" },
-      { id: 4, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxMagicHaz3NightxX", pass: "nguyenduyh" },
-      { id: 5, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "WilliamCrystalFire_Y", pass: "freef" },
-      { id: 6, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxVict0riaMagicDance", pass: "nguyencongtha" },
-      { id: 7, title: "Acc dùng T-Rex Thỏ V3", category: "T-Rex V3", price: 100000, badge: "VIP", cls: "vip", user: "XxOwen_LightXX1985", pass: "lovuong67" },
-      { id: 8, title: "Acc Human V4 Full Gear Kitsune", category: "Human V4", price: 200000, badge: "VIP", cls: "vip", user: "Reagan_farley050", pass: "freef" },
-      { id: 9, title: "Acc Tộc Rồng V4 Full Gear", category: "Tộc Rồng V4", price: 400000, badge: "SIÊU VIP", cls: "vip", user: "IngramLille050", pass: "nguyencongtha" }
-    ];
+    (function () {
+      const ACCOUNTS = [
+        { id: 1, title: "Acc Cơ Bản #1", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "qcstone19", pass: "1 2 3 4 5" },
+        { id: 2, title: "Random Acc #2", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "tentaodaynay1", pass: "ffdz123ff" },
+        { id: 3, title: "Random Acc #3", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "COSMICPOPPY770770", pass: "lovuong67" },
+        { id: 4, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxMagicHaz3NightxX", pass: "nguyenduyhai" },
+        { id: 5, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "WilliamCrystalFire_Y", pass: "freefire" },
+        { id: 6, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxVict0riaMagicDance", pass: "nguyencongthanh" },
+        { id: 7, title: "Acc dùng T-Rex Thỏ V3", category: "T-Rex V3", price: 100000, badge: "VIP", cls: "vip", user: "XxOwen_LightXX1985", pass: "lovuong67" },
+        { id: 8, title: "Acc Human V4 Full Gear Kitsune", category: "Human V4", price: 200000, badge: "VIP", cls: "vip", user: "Reagan_farley050", pass: "freefire" },
+        { id: 9, title: "Acc Tộc Rồng V4 Full Gear", category: "Tộc Rồng V4", price: 400000, badge: "SIÊU VIP", cls: "vip", user: "IngramLille050", pass: "nguyencongthanh" }
+      ];
 
-    const MOCK_HISTORY = [
-      { id: "TEST-0001", time: "2026-12-20 14:10", item: "Random Acc #2", note: "Mệnh giá 50K (Dữ liệu mẫu)" },
-      { id: "TEST-0002", time: "2026-12-20 15:05", item: "Acc Cyborg V4", note: "Mệnh giá 50K (Dữ liệu mẫu)" },
-      { id: "TEST-0003", time: "2026-12-20 16:20", item: "Acc Tộc Rồng V4", note: "Mệnh giá 400K (Dữ liệu mẫu)" },
-      { id: "Meows.vn", time: "2026-12-20 16:20", item: "Chat Liên Hệ Coin", note: "Mệnh giá 14 Coin (Dữ liệu mẫu)" },
-      { id: "Traidz.github.io/chat", time: "2026-12-20 16:20", item: "Chat trực tiếp", note: "Mệnh giá All Is Free (Dữ liệu mẫu)" }
-    ];
+      const RULES = {
+        viettel: { seri: [11, 14], code: [13, 15], name: "Viettel" },
+        mobifone: { seri: [15], code: [12], name: "Mobifone" },
+        vinaphone: { seri: [14], code: [14], name: "Vinaphone" }
+      };
 
-    const RULES = {
-      viettel: { seri: [11, 14], code: [13, 15], name: "Viettel" },
-      mobifone: { seri: [15], code: [12], name: "Mobifone" },
-      vinaphone: { seri: [14], code: [14], name: "Vinaphone" }
-    };
+      const KEYS = {
+        users: "shop_chat_users_gh_v3",
+        session: "shop_chat_session_gh_v3",
+        threads: "shop_chat_threads_gh_v3"
+      };
 
-    let selectedAcc = null;
+      function loadJSON(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      }
 
-    function formatVND(n) {
-      return n.toLocaleString("vi-VN") + "đ";
-    }
+      function saveJSON(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
+      }
 
-    function renderCards() {
-      const grid = document.getElementById("accGrid");
-      grid.innerHTML = ACCOUNTS.map(acc => `
-        <div class="card" onclick="openPayModal(${acc.id})">
-          <div class="badge ${acc.cls}">${acc.badge}</div>
-          <h3>${acc.title}</h3>
-          <div class="price">${formatVND(acc.price)}</div>
-          <div class="locked-info">🔒 Đã ẩn thông tin • Nhấn để mở</div>
-        </div>
-      `).join("");
-    }
+      function nowStr() {
+        return new Date().toLocaleString("vi-VN");
+      }
 
-    function openPayModal(id) {
-      selectedAcc = ACCOUNTS.find(a => a.id === id);
-      document.getElementById("modalTitle").textContent = selectedAcc.title;
-      document.getElementById("modalPriceNote").textContent =
-        `Yêu cầu tối thiểu: ${formatVND(selectedAcc.price)} • Xác Minh Phải Chịu !!!!`;
-      document.getElementById("seri").value = "";
-      document.getElementById("code").value = "";
-      document.getElementById("payMsg").textContent = "";
-      document.getElementById("payMsg").className = "msg";
-      document.getElementById("resultBox").classList.remove("show");
-      document.getElementById("payOverlay").classList.add("show");
-    }
+      function formatVND(n) {
+        return Number(n).toLocaleString("vi-VN") + "đ";
+      }
 
-    function closePayModal() {
-      document.getElementById("payOverlay").classList.remove("show");
-    }
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
+        });
+      }
 
-    function shakeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove("shake");
-      void el.offsetWidth;
-      el.classList.add("shake");
-    }
+      let usersDB = loadJSON(KEYS.users, null);
+      if (!usersDB) {
+        usersDB = {
+          traidz: { username: "traidz", password: "admin1234", role: "admin" },
+          guest: { username: "guest", password: "123", role: "user" }
+        };
+        saveJSON(KEYS.users, usersDB);
+      }
 
-    ["seri", "code"].forEach(id => {
-      document.getElementById(id).addEventListener("input", e => {
-        e.target.value = e.target.value.replace(/\D/g, "");
+      let session = loadJSON(KEYS.session, { username: "guest", role: "user" });
+      let threadsDB = loadJSON(KEYS.threads, {
+        "guest:general": [
+          {
+            id: "m-init-1",
+            sender: "system",
+            role: "system",
+            type: "note",
+            time: nowStr(),
+            text: "Chào mừng đến hệ thống lưu trữ ShopTraidzMod67. Đăng nhập để mua; mua xong hiện TK & MK."
+          }
+        ]
       });
-    });
 
-    function verifyDemo() {
-      if (!selectedAcc) return;
-      const telco = document.getElementById("telco").value;
-      const amount = Number(document.getElementById("amount").value);
-      const seri = document.getElementById("seri").value.trim();
-      const code = document.getElementById("code").value.trim();
-      const msg = document.getElementById("payMsg");
-      const resultBox = document.getElementById("resultBox");
-      const rule = RULES[telco];
+      let selectedAcc = null;
+      let pendingBuyAccId = null;
+      let authMode = "login";
+      let activeThreadKey = null;
+      let adminUnlocked = false;
 
-      resultBox.classList.remove("show");
-
-      if (amount < selectedAcc.price) {
-        msg.className = "msg err";
-        msg.textContent = `❌ Mệnh giá chưa đủ! Acc này yêu cầu ${formatVND(selectedAcc.price)}.`;
-        return shakeModal("payModal");
+      function isLoggedIn() {
+        return Boolean(session && session.username && session.username !== "guest");
       }
 
-      if (!rule.seri.includes(seri.length)) {
-        msg.className = "msg err";
-        msg.textContent = `❌ Sai định dạng Seri ${rule.name} (cần ${rule.seri.join(" hoặc ")} số).`;
-        return shakeModal("payModal");
+      function isAdmin() {
+        return Boolean(adminUnlocked || (session && (session.role === "admin" || session.username === "traidz")));
       }
 
-      if (!rule.code.includes(code.length)) {
-        msg.className = "msg err";
-        msg.textContent = `❌ Sai định dạng Mã thẻ ${rule.name} (cần ${rule.code.join(" hoặc ")} số).`;
-        return shakeModal("payModal");
+      function isAdminCodeValid(val) {
+        const v = String(val || "").trim().toLowerCase();
+        return v === "6caura" || v === "traidz" || v === "admin1234";
       }
 
-      msg.className = "msg ok";
-      msg.textContent = `✅ Đã xác minh định dạng ${rule.name} thành công (chế độ demo)!`;
-      document.getElementById("resUser").textContent = selectedAcc.user;
-      document.getElementById("resPass").textContent = selectedAcc.pass;
-      resultBox.classList.add("show");
-
-      document.getElementById("seri").value = "";
-      document.getElementById("code").value = "";
-    }
-
-    function copyText(elId) {
-      const text = document.getElementById(elId).textContent;
-      navigator.clipboard.writeText(text).then(() => alert("Đã copy: " + text));
-    }
-
-    function openAdminModal() {
-      document.getElementById("adminCode").value = "";
-      document.getElementById("adminMsg").textContent = "";
-      document.getElementById("adminLockView").style.display = "block";
-      document.getElementById("adminContentView").style.display = "none";
-      document.getElementById("adminOverlay").classList.add("show");
-    }
-
-    function closeAdminModal() {
-      document.getElementById("adminOverlay").classList.remove("show");
-    }
-
-    function unlockAdmin() {
-      const val = document.getElementById("adminCode").value.trim();
-      const msg = document.getElementById("adminMsg");
-      if (val !== "admin1234") {
-        msg.className = "msg err";
-        msg.textContent = "❌ Sai mã Admin!";
-        return shakeModal("adminModal");
+      function getBoughtAccMap() {
+        const map = {};
+        Object.entries(threadsDB).forEach(function (entry) {
+          const k = entry[0];
+          const msgs = entry[1] || [];
+          msgs.forEach(function (m) {
+            if (m.type === "card_record" && m.accId) {
+              if (isAdmin() || k.startsWith(session.username + ":")) {
+                map[m.accId] = { user: m.accUser, pass: m.accPass, threadKey: k };
+              }
+            }
+          });
+        });
+        return map;
       }
-      document.getElementById("adminLockView").style.display = "none";
-      document.getElementById("adminContentView").style.display = "block";
-      document.getElementById("mockHistoryList").innerHTML = MOCK_HISTORY.map(h => `
-        <div class="history-item">
-          <div><strong style="color:var(--cyan);">${h.id}</strong> • ${h.time}</div>
-          <div>${h.item} — ${h.note}</div>
-        </div>
-      `).join("");
-    }
 
-    renderCards();
+      function updateSessionBar() {
+        const roleHtml = isAdmin()
+          ? '<span class="role-admin">ADMIN</span>'
+          : (isLoggedIn() ? "Đã đăng nhập" : "Chưa đăng nhập");
+        document.getElementById("sessionBar").innerHTML =
+          "Tài khoản: <strong>" + escapeHtml(session.username) + "</strong> • " + roleHtml;
+      }
+
+      function renderCards() {
+        const boughtMap = getBoughtAccMap();
+        const boughtCount = Object.keys(boughtMap).length;
+        const grid = document.getElementById("accGrid");
+        document.getElementById("accCountLabel").textContent =
+          "Đang hiển thị " + ACCOUNTS.length + " tài khoản • Đã mua: " + boughtCount;
+
+        grid.innerHTML = ACCOUNTS.map(function (acc) {
+          const info = boughtMap[acc.id];
+          const metaHtml = info
+            ? '<div class="acc-meta bought">✅ Đã mua • Không dùng thẻ cho mục đích khác<br>TK: <strong>' + escapeHtml(info.user) + '</strong> • MK: <strong>' + escapeHtml(info.pass) + '</strong></div>'
+            : '<div class="acc-meta">🔒 Đã ẩn thông tin • Đăng nhập để mua &amp; lưu chat</div>';
+          return (
+            '<div class="card" data-acc-id="' + acc.id + '">' +
+              '<div>' +
+                '<div class="badge ' + acc.cls + '">' + escapeHtml(acc.badge) + '</div>' +
+                '<h3>' + escapeHtml(acc.title) + '</h3>' +
+                '<div class="cat">' + escapeHtml(acc.category) + '</div>' +
+                '<div class="price">' + formatVND(acc.price) + '</div>' +
+              '</div>' +
+              metaHtml +
+            '</div>'
+          );
+        }).join("");
+
+        grid.querySelectorAll(".card").forEach(function (el) {
+          el.addEventListener("click", function () {
+            const accId = Number(el.getAttribute("data-acc-id"));
+            if (!isLoggedIn()) {
+              pendingBuyAccId = accId;
+              openAuthModal("Vui lòng đăng nhập hoặc đăng ký trước khi mua tài khoản!");
+              return;
+            }
+            openPayModal(accId);
+          });
+        });
+      }
+
+      function shakeModal(id) {
+        const el = document.getElementById(id);
+        el.classList.remove("shake");
+        void el.offsetWidth;
+        el.classList.add("shake");
+      }
+
+      function switchAuthTab(mode) {
+        authMode = mode;
+        document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+        document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+        document.getElementById("authSubmitBtn").textContent =
+          mode === "login" ? "ĐĂNG NHẬP" : "ĐĂNG KÝ TÀI KHOẢN";
+      }
+
+      function openAuthModal(customNote) {
+        switchAuthTab("login");
+        document.getElementById("authNote").textContent =
+          customNote || "Đăng ký hoặc đăng nhập để lưu lịch sử nạp thẻ và mở khóa tài khoản.";
+        document.getElementById("authUser").value = "";
+        document.getElementById("authPass").value = "";
+        document.getElementById("authMsg").textContent = "";
+        document.getElementById("logoutWrap").style.display = isLoggedIn() ? "block" : "none";
+        document.getElementById("authOverlay").classList.add("show");
+      }
+
+      function finishLogin() {
+        updateSessionBar();
+        renderCards();
+        const nextId = pendingBuyAccId;
+        pendingBuyAccId = null;
+        setTimeout(function () {
+          document.getElementById("authOverlay").classList.remove("show");
+          if (nextId) openPayModal(nextId);
+        }, 400);
+      }
+
+      function submitAuth() {
+        const u = document.getElementById("authUser").value.trim().toLowerCase();
+        const p = document.getElementById("authPass").value;
+        const msg = document.getElementById("authMsg");
+        if (!u || !p) {
+          msg.className = "msg err";
+          msg.textContent = "❌ Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+          return shakeModal("authModal");
+        }
+        if (u === "guest") {
+          msg.className = "msg err";
+          msg.textContent = "❌ Vui lòng chọn tên đăng nhập khác.";
+          return shakeModal("authModal");
+        }
+        if (authMode === "register") {
+          if (usersDB[u]) {
+            msg.className = "msg err";
+            msg.textContent = "❌ Tên đăng nhập đã tồn tại.";
+            return shakeModal("authModal");
+          }
+          const role = u === "traidz" ? "admin" : "user";
+          usersDB[u] = { username: u, password: p, role: role };
+          saveJSON(KEYS.users, usersDB);
+          session = { username: u, role: role };
+          saveJSON(KEYS.session, session);
+          msg.className = "msg ok";
+          msg.textContent = "✅ Đăng ký thành công tài khoản " + u + "!";
+          finishLogin();
+          return;
+        }
+        const found = usersDB[u];
+        if (!found || found.password !== p) {
+          msg.className = "msg err";
+          msg.textContent = "❌ Sai tài khoản hoặc mật khẩu.";
+          return shakeModal("authModal");
+        }
+        session = { username: found.username, role: found.role || (found.username === "traidz" ? "admin" : "user") };
+        saveJSON(KEYS.session, session);
+        msg.className = "msg ok";
+        msg.textContent = "✅ Đăng nhập thành công (" + session.username + ").";
+        finishLogin();
+      }
+
+      function openPayModal(id) {
+        selectedAcc = ACCOUNTS.find(function (a) { return a.id === id; });
+        if (!selectedAcc) return;
+        document.getElementById("modalTitle").textContent = selectedAcc.title;
+        document.getElementById("modalPriceNote").textContent =
+          "Yêu cầu tối thiểu: " + formatVND(selectedAcc.price) + " • Lưu vào chat của: " + session.username;
+        document.getElementById("seri").value = "";
+        document.getElementById("code").value = "";
+        document.getElementById("payMsg").textContent = "";
+        document.getElementById("payMsg").className = "msg";
+
+        const boughtMap = getBoughtAccMap();
+        const resultBox = document.getElementById("resultBox");
+        if (boughtMap[selectedAcc.id]) {
+          activeThreadKey = boughtMap[selectedAcc.id].threadKey;
+          document.getElementById("resUser").textContent = selectedAcc.user;
+          document.getElementById("resPass").textContent = selectedAcc.pass;
+          resultBox.classList.add("show");
+        } else {
+          resultBox.classList.remove("show");
+        }
+        document.getElementById("payOverlay").classList.add("show");
+      }
+
+      function verifyCard() {
+        if (!selectedAcc) return;
+        if (!isLoggedIn()) {
+          document.getElementById("payOverlay").classList.remove("show");
+          openAuthModal("Vui lòng đăng nhập trước khi gửi thẻ mua tài khoản!");
+          return;
+        }
+        const telco = document.getElementById("telco").value;
+        const amount = Number(document.getElementById("amount").value);
+        const seri = document.getElementById("seri").value.trim();
+        const code = document.getElementById("code").value.trim();
+        const msg = document.getElementById("payMsg");
+        const rule = RULES[telco];
+        document.getElementById("resultBox").classList.remove("show");
+
+        if (amount < selectedAcc.price) {
+          msg.className = "msg err";
+          msg.textContent = "❌ Mệnh giá chưa đủ! Acc này yêu cầu " + formatVND(selectedAcc.price) + ".";
+          return shakeModal("payModal");
+        }
+        if (rule.seri.indexOf(seri.length) === -1) {
+          msg.className = "msg err";
+          msg.textContent = "❌ Sai định dạng Seri " + rule.name + " (cần " + rule.seri.join(" hoặc ") + " số).";
+          return shakeModal("payModal");
+        }
+        if (rule.code.indexOf(code.length) === -1) {
+          msg.className = "msg err";
+          msg.textContent = "❌ Sai định dạng Mã thẻ " + rule.name + " (cần " + rule.code.join(" hoặc ") + " số).";
+          return shakeModal("payModal");
+        }
+
+        const threadKey = session.username + ":acc-" + selectedAcc.id;
+        if (!threadsDB[threadKey]) threadsDB[threadKey] = [];
+        threadsDB[threadKey].push({
+          id: "msg-" + Date.now(),
+          sender: session.username,
+          role: session.role,
+          type: "card_record",
+          time: nowStr(),
+          accId: selectedAcc.id,
+          accTitle: selectedAcc.title,
+          accUser: selectedAcc.user,
+          accPass: selectedAcc.pass,
+          telco: rule.name,
+          amount: amount,
+          seri: seri,
+          code: code,
+          text: "[ĐÃ MUA] " + selectedAcc.title + " • " + rule.name + " " + formatVND(amount) + " • Không sử dụng thẻ cho mục đích khác."
+        });
+        saveJSON(KEYS.threads, threadsDB);
+        activeThreadKey = threadKey;
+
+        document.getElementById("seri").value = "";
+        document.getElementById("code").value = "";
+
+        msg.className = "msg ok";
+        msg.textContent = "✅ Đã lưu vào chat & mở khóa tài khoản!";
+        document.getElementById("resUser").textContent = selectedAcc.user;
+        document.getElementById("resPass").textContent = selectedAcc.pass;
+        document.getElementById("resultBox").classList.add("show");
+        renderCards();
+      }
+
+      function getVisibleKeys() {
+        const keys = Object.keys(threadsDB);
+        if (isAdmin()) return keys;
+        return keys.filter(function (k) { return k.indexOf(session.username + ":") === 0 || k === "guest:general"; });
+      }
+
+      function openChatModal(preferredKey) {
+        const keys = getVisibleKeys();
+        if (!keys.length) {
+          const def = session.username + ":general";
+          threadsDB[def] = [];
+          saveJSON(KEYS.threads, threadsDB);
+          keys.push(def);
+        }
+        activeThreadKey = (preferredKey && keys.indexOf(preferredKey) !== -1) ? preferredKey : keys[0];
+        document.getElementById("chatScopeNote").textContent = isAdmin()
+          ? "👑 Admin: Xem toàn bộ luồng chat (Seri/Mã thẻ chỉ hiện đầy đủ trong Admin)"
+          : "Hội thoại của: " + session.username + " • TK/MK hiển thị, Seri/Mã thẻ bị ẩn";
+        renderThreads();
+        renderMessages();
+        document.getElementById("chatOverlay").classList.add("show");
+      }
+
+      function renderThreads() {
+        const keys = getVisibleKeys();
+        const list = document.getElementById("threadList");
+        list.innerHTML = keys.map(function (k) {
+          const count = (threadsDB[k] || []).length;
+          const activeClass = k === activeThreadKey ? "active" : "";
+          return '<button class="thread-item ' + activeClass + '" type="button" data-thread="' + escapeHtml(k) + '">' +
+            '<div><strong>' + escapeHtml(k) + '</strong></div>' +
+            '<div style="color:#9cb0d4;font-size:0.74rem;">' + count + ' tin nhắn</div>' +
+          '</button>';
+        }).join("");
+        list.querySelectorAll(".thread-item").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            activeThreadKey = btn.getAttribute("data-thread");
+            renderThreads();
+            renderMessages();
+          });
+        });
+      }
+
+      function renderMessages() {
+        const box = document.getElementById("chatMessages");
+        const msgs = threadsDB[activeThreadKey] || [];
+        box.innerHTML = msgs.map(function (m) {
+          const cls = m.type === "card_record" ? "card-msg" : (m.sender === "traidz" ? "admin-msg" : "");
+          let extraHtml = "";
+          if (m.type === "card_record") {
+            const canSeeAcc = isAdmin() || m.sender === session.username;
+            extraHtml = canSeeAcc
+              ? '<div class="acc-box">✅ TK: <strong>' + escapeHtml(m.accUser) + '</strong> • MK: <strong>' + escapeHtml(m.accPass) + '</strong></div>' +
+                '<div class="card-mask">🔒 ' + escapeHtml(m.telco) + ' • Seri: •••••••• • Mã thẻ: •••••••• • Không dùng cho mục đích khác</div>'
+              : '<div class="card-mask">🔒 Thông tin tài khoản &amp; mã thẻ đã ẩn</div>';
+          }
+          return '<div class="bubble ' + cls + '">' +
+            '<div class="meta"><strong>' + escapeHtml(m.sender) + '</strong> • ' + escapeHtml(m.time) + '</div>' +
+            '<div>' + escapeHtml(m.text) + '</div>' + extraHtml +
+          '</div>';
+        }).join("") || '<div class="bubble"><div class="meta">Hệ thống</div>Chưa có tin nhắn.</div>';
+        box.scrollTop = box.scrollHeight;
+      }
+
+      function sendChatMessage() {
+        const input = document.getElementById("chatInput");
+        const text = input.value.trim();
+        if (!text || !activeThreadKey) return;
+        if (!threadsDB[activeThreadKey]) threadsDB[activeThreadKey] = [];
+        threadsDB[activeThreadKey].push({
+          id: "msg-" + Date.now(),
+          sender: session.username,
+          type: "chat",
+          time: nowStr(),
+          text: text
+        });
+        saveJSON(KEYS.threads, threadsDB);
+        input.value = "";
+        renderThreads();
+        renderMessages();
+      }
+
+      function showAdminRecords() {
+        document.getElementById("adminLockView").style.display = "none";
+        document.getElementById("adminContentView").style.display = "block";
+        const records = [];
+        Object.entries(threadsDB).forEach(function (entry) {
+          const k = entry[0];
+          (entry[1] || []).forEach(function (m) {
+            if (m.type === "card_record") records.push(Object.assign({ threadKey: k }, m));
+          });
+        });
+        const list = document.getElementById("adminCardList");
+        if (!records.length) {
+          list.innerHTML = '<div class="history-item">Chưa có thẻ nào được lưu trong các luồng chat.</div>';
+          return;
+        }
+        list.innerHTML = records.reverse().map(function (r) {
+          return '<div class="history-item">' +
+            '<div><strong style="color:var(--cyan);">' + escapeHtml(r.threadKey) + '</strong> • ' + escapeHtml(r.time) + '</div>' +
+            '<div>Người gửi: <strong>' + escapeHtml(r.sender) + '</strong> • ' + escapeHtml(r.accTitle) + ' • ' + escapeHtml(r.telco) + ' ' + formatVND(r.amount) + '</div>' +
+            '<div style="color:var(--green);">TK: <strong>' + escapeHtml(r.accUser) + '</strong> | MK: <strong>' + escapeHtml(r.accPass) + '</strong></div>' +
+            '<div style="color:var(--yellow);">Seri: <strong>' + escapeHtml(r.seri) + '</strong> | Mã thẻ: <strong>' + escapeHtml(r.code) + '</strong></div>' +
+          '</div>';
+        }).join("");
+      }
+
+      document.getElementById("btnAuth").addEventListener("click", function () { openAuthModal(); });
+      document.getElementById("btnChat").addEventListener("click", function () { openChatModal(); });
+      document.getElementById("btnAdmin").addEventListener("click", function () {
+        document.getElementById("adminCode").value = "";
+        document.getElementById("adminMsg").textContent = "";
+        if (adminUnlocked) {
+          showAdminRecords();
+        } else {
+          document.getElementById("adminLockView").style.display = "block";
+          document.getElementById("adminContentView").style.display = "none";
+        }
+        document.getElementById("adminOverlay").classList.add("show");
+      });
+
+      document.getElementById("closeAuth").addEventListener("click", function () { document.getElementById("authOverlay").classList.remove("show"); pendingBuyAccId = null; });
+      document.getElementById("closePay").addEventListener("click", function () { document.getElementById("payOverlay").classList.remove("show"); });
+      document.getElementById("closeChat").addEventListener("click", function () { document.getElementById("chatOverlay").classList.remove("show"); });
+      document.getElementById("closeAdmin").addEventListener("click", function () { document.getElementById("adminOverlay").classList.remove("show"); });
+
+      document.getElementById("tabLogin").addEventListener("click", function () { switchAuthTab("login"); });
+      document.getElementById("tabRegister").addEventListener("click", function () { switchAuthTab("register"); });
+      document.getElementById("authSubmitBtn").addEventListener("click", submitAuth);
+      document.getElementById("logoutBtn").addEventListener("click", function () {
+        session = { username: "guest", role: "user" };
+        adminUnlocked = false;
+        pendingBuyAccId = null;
+        saveJSON(KEYS.session, session);
+        updateSessionBar();
+        renderCards();
+        document.getElementById("authOverlay").classList.remove("show");
+      });
+
+      document.getElementById("verifyBtn").addEventListener("click", verifyCard);
+      document.getElementById("openSavedThreadBtn").addEventListener("click", function () {
+        document.getElementById("payOverlay").classList.remove("show");
+        openChatModal(activeThreadKey);
+      });
+
+      document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
+      document.getElementById("chatInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") sendChatMessage();
+      });
+
+      ["seri", "code"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function (e) {
+          e.target.value = e.target.value.replace(/\D/g, "");
+        });
+      });
+
+      document.querySelectorAll("[data-copy]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).catch(function () {});
+          }
+          btn.textContent = "Đã copy";
+          setTimeout(function () { btn.textContent = "Copy"; }, 1000);
+        });
+      });
+
+      document.getElementById("unlockAdminBtn").addEventListener("click", function () {
+        const val = document.getElementById("adminCode").value;
+        const msg = document.getElementById("adminMsg");
+        if (!isAdminCodeValid(val)) {
+          msg.className = "msg err";
+          msg.textContent = "❌ Sai mã Admin!";
+          return shakeModal("adminModal");
+        }
+        adminUnlocked = true;
+        updateSessionBar();
+        renderCards();
+        showAdminRecords();
+      });
+
+      document.getElementById("clearCardsBtn").addEventListener("click", function () {
+        threadsDB = { "guest:general": [{ id: "m-reset", sender: "system", type: "note", time: nowStr(), text: "Đã reset kho lưu trữ chat." }] };
+        saveJSON(KEYS.threads, threadsDB);
+        renderCards();
+        showAdminRecords();
+      });
+
+      updateSessionBar();
+      renderCards();
+    })();
   </script>
 </body>
 </html>
