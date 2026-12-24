@@ -7,182 +7,56 @@
   <style>
     :root {
       --bg: #07020f;
-      --card-bg: rgba(24, 9, 44, 0.9);
+      --card-bg: rgba(24, 9, 44, 0.92);
       --violet-bright: #e0aaff;
       --violet: #c77dff;
       --purple: #9d4edd;
-      --purple-deep: #5a189a;
-      --purple-neon: #bf00ff;
       --magenta: #d500f9;
-      --yellow: #f0abfc;
       --red: #ff3b9a;
       --green: #00ff9d;
       --text: #faf2ff;
-      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 
     body {
       background:
-        radial-gradient(circle at 50% 0%, rgba(191, 0, 255, 0.36), transparent 44%),
-        radial-gradient(circle at 12% 24%, rgba(123, 44, 191, 0.32), transparent 44%),
-        radial-gradient(circle at 88% 22%, rgba(213, 0, 249, 0.28), transparent 42%),
-        radial-gradient(circle at 50% 95%, rgba(157, 78, 221, 0.34), transparent 46%),
+        radial-gradient(circle at 50% 0%, rgba(191, 0, 255, 0.34), transparent 45%),
+        radial-gradient(circle at 15% 25%, rgba(123, 44, 191, 0.28), transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(213, 0, 249, 0.25), transparent 45%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
       padding: 20px 14px 64px;
-      overflow-x: hidden;
     }
 
-    /* Purple Grid Overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(191, 0, 255, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(157, 78, 221, 0.07) 1px, transparent 1px);
-      background-size: 34px 34px;
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    /* Intense Rising Purple Embers */
-    .embers-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-
-    .ember {
-      position: absolute;
-      bottom: -30px;
-      border-radius: 50%;
-      background: radial-gradient(circle, #ffffff 0%, #e0aaff 22%, #bf00ff 55%, rgba(90, 24, 154, 0) 100%);
-      box-shadow: 0 0 12px #d500f9, 0 0 24px #9d4edd;
-      opacity: 0;
-      animation: purpleEmberRise linear infinite;
-    }
-
-    @keyframes purpleEmberRise {
-      0% { transform: translateY(0) translateX(0) scale(1.1); opacity: 0; }
-      12% { opacity: 1; }
-      55% { transform: translateY(-55vh) translateX(var(--drift-mid, -22px)) scale(0.9); opacity: 0.9; }
-      85% { opacity: 0.5; }
-      100% { transform: translateY(-112vh) translateX(var(--drift, 45px)) scale(0.18); opacity: 0; }
-    }
-
-    /* Blazing Molten Purple Iron Logo */
-    .fire-logo-wrap {
-      position: relative;
-      display: inline-block;
-      padding: 10px 18px;
-    }
-
-    .fire-logo-wrap::before {
-      content: "";
-      position: absolute;
-      inset: -6px -14px;
-      background: radial-gradient(ellipse at 50% 65%, rgba(213, 0, 249, 0.55), rgba(123, 44, 191, 0.32) 45%, transparent 72%);
-      filter: blur(18px);
-      z-index: 1;
-      animation: auraRoar 1.2s ease-in-out infinite alternate;
-      pointer-events: none;
-    }
-
+    /* Blazing Logo (static, no animation clutter) */
     .fire-logo {
-      font-size: clamp(2rem, 6.2vw, 3.7rem);
+      display: inline-block;
+      font-size: clamp(2rem, 6vw, 3.5rem);
       font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 3px;
-      line-height: 1.08;
-      background: linear-gradient(180deg, #ffffff 0%, #f3d5ff 18%, #d500f9 46%, #7b2cbf 74%, #e0aaff 100%);
-      background-size: 100% 240%;
+      line-height: 1.1;
+      padding: 6px 12px;
+      background: linear-gradient(180deg, #ffffff 0%, #f5d0fe 22%, #e879f9 48%, #c026d3 75%, #7e22ce 100%);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
-      -webkit-text-stroke: 1.5px rgba(243, 213, 255, 0.65);
+      -webkit-text-stroke: 1.2px rgba(245, 208, 254, 0.7);
       filter:
-        drop-shadow(0 0 10px rgba(213, 0, 249, 1))
-        drop-shadow(0 0 28px rgba(157, 78, 221, 0.95))
-        drop-shadow(0 -8px 22px rgba(191, 0, 255, 0.9))
+        drop-shadow(0 0 12px rgba(213, 0, 249, 0.95))
+        drop-shadow(0 -10px 26px rgba(192, 38, 211, 0.95))
         drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
-      animation: moltenPurplePulse 1.1s ease-in-out infinite alternate, magmaPurpleFlow 2.1s linear infinite, fireShake 3.2s ease-in-out infinite;
-      position: relative;
-      z-index: 2;
     }
 
-    .fire-logo.compact {
-      font-size: clamp(1.55rem, 5vw, 2.55rem);
-      letter-spacing: 2px;
-    }
-
-    .fire-glow-bar {
-      height: 6px;
-      width: 88%;
-      margin: 8px auto 0;
-      border-radius: 999px;
-      background: linear-gradient(90deg, transparent, #7b2cbf, #e0aaff, #d500f9, #9d4edd, transparent);
-      box-shadow: 0 0 16px #d500f9, 0 0 34px #9d4edd;
-      animation: glowWidth 1.25s ease-in-out infinite alternate;
-      position: relative;
-      z-index: 2;
-    }
-
-    @keyframes auraRoar {
-      0% { transform: scale(0.95) translateY(2px); opacity: 0.72; }
-      100% { transform: scale(1.12) translateY(-6px); opacity: 1; }
-    }
-
-    @keyframes moltenPurplePulse {
-      0% {
-        filter:
-          drop-shadow(0 0 9px rgba(213, 0, 249, 0.95))
-          drop-shadow(0 0 24px rgba(123, 44, 191, 0.85))
-          drop-shadow(0 -5px 16px rgba(191, 0, 255, 0.8))
-          drop-shadow(0 5px 12px rgba(0, 0, 0, 0.9));
-        transform: scale(1);
-      }
-      100% {
-        filter:
-          drop-shadow(0 0 18px rgba(243, 213, 255, 1))
-          drop-shadow(0 0 40px rgba(213, 0, 249, 1))
-          drop-shadow(0 -14px 34px rgba(157, 78, 221, 1))
-          drop-shadow(0 8px 18px rgba(0, 0, 0, 0.95));
-        transform: scale(1.035);
-      }
-    }
-
-    @keyframes magmaPurpleFlow {
-      0% { background-position: 0% 0%; }
-      50% { background-position: 0% 100%; }
-      100% { background-position: 0% 0%; }
-    }
-
-    @keyframes fireShake {
-      0%, 100% { transform: translateY(0) scale(1); }
-      25% { transform: translateY(-2px) scale(1.02) rotate(-0.4deg); }
-      50% { transform: translateY(1px) scale(1.01) rotate(0.3deg); }
-      75% { transform: translateY(-3px) scale(1.03) rotate(-0.2deg); }
-    }
-
-    @keyframes glowWidth {
-      0% { opacity: 0.72; width: 72%; }
-      100% { opacity: 1; width: 96%; }
-    }
-
-    .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; }
+    .container { position: relative; max-width: 1140px; margin: 0 auto; }
     header { text-align: center; margin-bottom: 22px; }
 
     .subtitle {
       margin-top: 8px;
       color: #ebd0ff;
       font-size: 0.95rem;
-      text-shadow: 0 0 12px rgba(213, 0, 249, 0.65);
     }
 
     .status-strip {
@@ -203,12 +77,11 @@
       border: 1px solid rgba(199, 125, 255, 0.55);
       font-size: 0.85rem;
       color: #f3dcff;
-      box-shadow: 0 0 14px rgba(157, 78, 221, 0.35);
     }
 
-    .auth-pill.online { border-color: rgba(0, 255, 157, 0.65); color: var(--green); box-shadow: 0 0 14px rgba(0, 255, 157, 0.28); }
+    .auth-pill.online { border-color: rgba(0, 255, 157, 0.65); color: var(--green); }
     .auth-pill.offline { border-color: rgba(199, 125, 255, 0.4); color: #d8b4fe; }
-    .auth-pill .role-admin { color: #f5d0fe; font-weight: 900; text-shadow: 0 0 8px #d500f9; }
+    .auth-pill .role-admin { color: #f5d0fe; font-weight: 900; }
 
     .dot {
       width: 9px;
@@ -217,14 +90,9 @@
       display: inline-block;
       flex-shrink: 0;
     }
-    .dot.green { background: #00ff9d; box-shadow: 0 0 10px #00ff9d, 0 0 18px #00ff9d; animation: dotPulse 1.4s ease-in-out infinite alternate; }
-    .dot.red { background: #ff4d8d; box-shadow: 0 0 8px #ff4d8d; }
+    .dot.green { background: #00ff9d; }
+    .dot.red { background: #ff4d8d; }
     .dot.gray { background: #9ca3af; }
-
-    @keyframes dotPulse {
-      from { transform: scale(0.9); opacity: 0.78; }
-      to { transform: scale(1.22); opacity: 1; }
-    }
 
     .top-bar {
       display: flex;
@@ -237,30 +105,25 @@
     .btn-outline {
       display: inline-block;
       text-decoration: none;
-      background: rgba(28, 10, 52, 0.9);
+      background: rgba(28, 10, 52, 0.92);
       color: var(--violet-bright);
       border: 1px solid var(--violet);
       padding: 10px 16px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 700;
-      transition: transform 0.2s var(--ease-out), background 0.2s, color 0.2s, box-shadow 0.2s;
-      box-shadow: 0 0 14px rgba(157, 78, 221, 0.35);
       font-size: 0.88rem;
     }
 
     .btn-outline:hover {
-      transform: translateY(-2px);
       background: linear-gradient(90deg, #9d4edd, #d500f9);
       color: #ffffff;
-      box-shadow: 0 0 24px rgba(213, 0, 249, 0.8);
     }
 
     .btn-outline.fire-btn {
       color: #ffffff;
       border-color: #d500f9;
-      background: linear-gradient(90deg, rgba(123, 44, 191, 0.72), rgba(213, 0, 249, 0.65));
-      box-shadow: 0 0 18px rgba(213, 0, 249, 0.52);
+      background: linear-gradient(90deg, rgba(123, 44, 191, 0.8), rgba(213, 0, 249, 0.72));
     }
 
     .section-head {
@@ -272,11 +135,10 @@
       margin-top: 16px;
       padding: 12px 16px;
       border-radius: 14px;
-      background: rgba(28, 10, 50, 0.84);
+      background: rgba(28, 10, 50, 0.86);
       border: 1px solid rgba(199, 125, 255, 0.38);
       font-size: 0.9rem;
       color: #f3dcff;
-      box-shadow: 0 0 18px rgba(123, 44, 191, 0.22);
     }
 
     .grid {
@@ -292,21 +154,15 @@
       border-radius: 16px;
       padding: 20px;
       cursor: pointer;
-      transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.26s var(--ease-out);
-      position: relative;
-      overflow: hidden;
-      backdrop-filter: blur(8px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 10px rgba(157, 78, 221, 0.2);
     }
 
     .card:hover {
-      transform: translateY(-7px) scale(1.015);
       border-color: #d500f9;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 28px rgba(213, 0, 249, 0.65), 0 0 12px rgba(224, 170, 255, 0.45);
+      box-shadow: 0 0 22px rgba(213, 0, 249, 0.42);
     }
 
     .badge {
@@ -328,16 +184,10 @@
 
     .card h3 { font-size: 1.06rem; margin-bottom: 4px; line-height: 1.35; color: #ffffff; }
     .cat { font-size: 0.8rem; color: #d8b4fe; margin-bottom: 8px; }
-
-    .price {
-      font-size: 1.38rem;
-      font-weight: 900;
-      color: #f5d0fe;
-      text-shadow: 0 0 14px rgba(213, 0, 249, 0.75);
-    }
+    .price { font-size: 1.38rem; font-weight: 900; color: #f5d0fe; }
 
     .acc-meta {
-      background: rgba(10, 3, 20, 0.55);
+      background: rgba(10, 3, 20, 0.6);
       border: 1px dashed rgba(199, 125, 255, 0.35);
       border-radius: 10px;
       padding: 10px;
@@ -346,52 +196,22 @@
       line-height: 1.5;
     }
 
-    .acc-meta.pending {
-      border-style: solid;
-      border-color: #e879f9;
-      background: rgba(213, 0, 249, 0.14);
-      color: #f5d0fe;
-    }
+    .acc-meta.pending { border-style: solid; border-color: #e879f9; background: rgba(213, 0, 249, 0.14); color: #f5d0fe; }
+    .acc-meta.rejected { border-style: solid; border-color: var(--red); background: rgba(255, 59, 154, 0.14); color: #ffb8d9; }
+    .acc-meta.bought { border-style: solid; border-color: var(--green); background: rgba(0, 255, 157, 0.1); color: var(--green); }
 
-    .acc-meta.rejected {
-      border-style: solid;
-      border-color: var(--red);
-      background: rgba(255, 59, 154, 0.14);
-      color: #ffb8d9;
-    }
-
-    .acc-meta.bought {
-      border-style: solid;
-      border-color: var(--green);
-      background: rgba(0, 255, 157, 0.1);
-      color: var(--green);
-    }
-
-    /* Animated Overlay & Modal */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(6, 1, 14, 0);
-      backdrop-filter: blur(0px);
-      display: flex;
+      background: rgba(6, 1, 14, 0.88);
+      display: none;
       align-items: center;
       justify-content: center;
       padding: 14px;
       z-index: 100;
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-      transition: opacity 0.24s var(--ease-out), backdrop-filter 0.24s var(--ease-out), background 0.24s var(--ease-out), visibility 0s linear 0.24s;
     }
 
-    .overlay.show {
-      opacity: 1;
-      visibility: visible;
-      pointer-events: auto;
-      background: rgba(6, 1, 14, 0.88);
-      backdrop-filter: blur(9px);
-      transition: opacity 0.26s var(--ease-out), backdrop-filter 0.26s var(--ease-out), background 0.26s var(--ease-out), visibility 0s;
-    }
+    .overlay.show { display: flex; }
 
     .modal {
       width: 100%;
@@ -400,26 +220,13 @@
       border: 1px solid #c77dff;
       border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 38px rgba(191, 0, 255, 0.45);
       position: relative;
       max-height: 92vh;
       overflow-y: auto;
-      opacity: 0;
-      transform: translateY(22px) scale(0.92);
-      transition: transform 0.3s var(--ease-out), opacity 0.24s var(--ease-out);
-      will-change: transform, opacity;
     }
 
-    .overlay.show .modal { opacity: 1; transform: translateY(0) scale(1); }
-    .overlay.closing .modal { opacity: 0; transform: translateY(14px) scale(0.94); transition: transform 0.2s var(--ease-out), opacity 0.18s ease-in; }
     .modal.wide { max-width: 880px; }
-    .modal.intro-modal {
-      max-width: 600px;
-      border: 1.5px solid #d500f9;
-      background: radial-gradient(circle at 50% 0%, rgba(191, 0, 255, 0.34), rgba(20, 7, 38, 0.98) 58%);
-      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.88), 0 0 50px rgba(213, 0, 249, 0.65);
-      text-align: center;
-    }
+    .modal.intro-modal { max-width: 600px; border-color: #d500f9; text-align: center; }
 
     .step-list {
       text-align: left;
@@ -453,22 +260,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 0 14px rgba(213, 0, 249, 0.85);
       font-size: 0.86rem;
-    }
-
-    .modal.shake { animation: shake 0.34s var(--ease-out); }
-    @keyframes shake {
-      0%, 100% { transform: translateY(0) scale(1) translateX(0); }
-      20% { transform: translateY(0) scale(1) translateX(-9px); }
-      40% { transform: translateY(0) scale(1) translateX(9px); }
-      60% { transform: translateY(0) scale(1) translateX(-6px); }
-      80% { transform: translateY(0) scale(1) translateX(6px); }
-    }
-
-    @keyframes msgPop {
-      from { opacity: 0; transform: translateY(10px) scale(0.97); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .close-btn {
@@ -478,16 +270,13 @@
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(199, 125, 255, 0.1);
+      background: rgba(199, 125, 255, 0.12);
       border: 1px solid rgba(199, 125, 255, 0.45);
       color: #f3dcff;
       font-size: 1.35rem;
       line-height: 1;
       cursor: pointer;
-      transition: transform 0.2s var(--ease-out), background 0.2s, color 0.2s;
     }
-
-    .close-btn:hover { transform: rotate(90deg) scale(1.06); background: rgba(213, 0, 249, 0.35); color: #fff; }
 
     .modal h2 { font-size: 1.2rem; color: #e0aaff; margin-bottom: 6px; padding-right: 36px; }
     .note { font-size: 0.83rem; color: #e879f9; margin-bottom: 12px; }
@@ -514,12 +303,11 @@
       color: #fff;
       font-size: 0.95rem;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    select:focus, input:focus { border-color: #d500f9; box-shadow: 0 0 12px rgba(213, 0, 249, 0.5); }
+    select:focus, input:focus { border-color: #d500f9; }
 
-    .msg { margin-top: 12px; font-size: 0.88rem; min-height: 20px; font-weight: 600; animation: msgPop 0.25s var(--ease-out); }
+    .msg { margin-top: 12px; font-size: 0.88rem; min-height: 20px; font-weight: 600; }
     .msg.err { color: var(--red); }
     .msg.ok { color: var(--green); }
     .msg.wait { color: #f0abfc; }
@@ -532,16 +320,10 @@
       border-radius: 12px;
       font-size: 1rem;
       font-weight: 900;
-      letter-spacing: 0.6px;
       cursor: pointer;
       color: #ffffff;
       background: linear-gradient(90deg, #7b2cbf, #d500f9, #9d4edd);
-      box-shadow: 0 0 24px rgba(213, 0, 249, 0.65);
-      transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
     }
-
-    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(213, 0, 249, 0.95); }
-    .btn-primary:active { transform: scale(0.98); }
 
     .btn-approve {
       background: rgba(0, 255, 157, 0.16);
@@ -574,7 +356,6 @@
       display: none;
       font-size: 0.88rem;
       line-height: 1.5;
-      animation: msgPop 0.28s var(--ease-out);
     }
 
     .result-box.show { display: block; }
@@ -648,7 +429,6 @@
       line-height: 1.45;
       border: 1px solid rgba(199, 125, 255, 0.3);
       background: rgba(34, 14, 62, 0.92);
-      animation: msgPop 0.26s var(--ease-out);
     }
     .bubble.card-msg { border-color: #e879f9; background: rgba(213, 0, 249, 0.12); }
     .bubble.delivery-msg { border-color: var(--green); background: rgba(0, 255, 157, 0.09); }
@@ -670,12 +450,11 @@
     .status-tag.rejected { background: rgba(255, 59, 154, 0.18); color: #ff99cc; border: 1px solid var(--red); }
     .admin-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
 
-    /* Toast Notification */
     .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(90px);
+      transform: translateX(-50%);
       background: #1a072e;
       border: 1.5px solid #d500f9;
       color: #fff;
@@ -683,31 +462,19 @@
       border-radius: 999px;
       font-weight: 800;
       font-size: 0.9rem;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(213, 0, 249, 0.75);
       z-index: 300;
-      opacity: 0;
-      transition: transform 0.28s var(--ease-out), opacity 0.24s var(--ease-out);
-      pointer-events: none;
+      display: none;
       max-width: 92vw;
       text-align: center;
     }
-    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fire-logo, .ember, .overlay, .modal, .card, .bubble, .dot { transition: none !important; animation: none !important; }
-    }
+    .toast.show { display: block; }
   </style>
 </head>
 <body>
-  <div class="embers-bg" id="embersBg"></div>
-
   <div class="container">
     <header>
-      <div class="fire-logo-wrap">
-        <div class="fire-logo">ShopTraidzMod67</div>
-        <div class="fire-glow-bar"></div>
-      </div>
-      <div class="subtitle">Hệ Thống Bán Acc Tự Động • Lửa Tím Rực Cháy</div>
+      <div class="fire-logo">ShopTraidzMod67</div>
+      <div class="subtitle">Hệ Thống Bán Acc Tự Động • Lưu dữ liệu 24 giờ</div>
       <div class="status-strip">
         <div class="auth-pill offline" id="sessionBar">
           <span class="dot gray"></span> Offline
@@ -717,12 +484,12 @@
         </div>
       </div>
       <div class="top-bar">
-        <button class="btn-outline fire-btn" type="button" id="btnGuide">🔥 Hướng Dẫn Nạp Thẻ</button>
-        <button class="btn-outline" type="button" id="btnAuth">👤 Đăng Nhập / Đăng Ký</button>
-        <button class="btn-outline" type="button" id="btnChat">💬 Hộp lịch sử Lưu Trữ</button>
+        <button class="btn-outline fire-btn" type="button" id="btnGuide">Hướng Dẫn Nạp Thẻ</button>
+        <button class="btn-outline" type="button" id="btnAuth">Đăng Nhập / Đăng Ký</button>
+        <button class="btn-outline" type="button" id="btnChat">Hộp lịch sử Lưu Trữ</button>
         <a class="btn-outline" href="https://traidz.github.io/chat" target="_blank" rel="noopener noreferrer">Liên Hệ Qua Chat</a>
         <a class="btn-outline" href="https://meows.vn" target="_blank" rel="noopener noreferrer">Meows.vn</a>
-        <button class="btn-outline" type="button" id="btnAdmin">🔒 Admin TraiDZ <span id="pendingBadge"></span></button>
+        <button class="btn-outline" type="button" id="btnAdmin">Admin TraiDZ <span id="pendingBadge"></span></button>
       </div>
     </header>
 
@@ -734,35 +501,32 @@
     <div class="grid" id="accGrid"></div>
   </div>
 
-  <!-- Intro / Welcome Modal with Blazing Purple Logo -->
+  <!-- Intro Modal -->
   <div class="overlay" id="introOverlay">
     <div class="modal intro-modal" id="introModal">
-      <div class="fire-logo-wrap" style="margin-bottom:4px;">
-        <div class="fire-logo compact">ShopTraidzMod67</div>
-        <div class="fire-glow-bar"></div>
-      </div>
-      <div class="subtitle" style="color:#f3d5ff; margin-top:8px;">
+      <h2>ShopTraidzMod67</h2>
+      <div class="subtitle" style="color:#f3d5ff; margin-top:6px;">
         HƯỚNG DẪN CÁC BƯỚC NẠP THẺ &amp; MUA ACC
       </div>
       <div class="step-list">
         <div class="step-item">
           <div class="step-num">1</div>
-          <div><strong>Đăng ký / Đăng nhập tài khoản:</strong> Bấm nút <em>Đăng Nhập / Đăng Ký</em> để tạo tài khoản lưu lịch sử giao dịch riêng của bạn.</div>
+          <div><strong>Đăng ký / Đăng nhập tài khoản:</strong> Tài khoản &amp; phiên đăng nhập được giữ trong 24 giờ khi tải lại trang.</div>
         </div>
         <div class="step-item">
           <div class="step-num">2</div>
-          <div><strong>Chọn acc &amp; nhập thông tin thẻ cào:</strong> Chọn tài khoản game bạn muốn mua, sau đó điền đúng <em>Loại thẻ, Mệnh giá, Số Seri, Mã thẻ</em>.</div>
+          <div><strong>Chọn acc &amp; nhập thông tin thẻ cào:</strong> Điền đúng Loại thẻ, Mệnh giá, Số Seri, Mã thẻ.</div>
         </div>
         <div class="step-item">
           <div class="step-num">3</div>
-          <div><strong>Chờ Admin TraiDZ duyệt thẻ:</strong> Không sử dụng lại thẻ đã gửi cho dịch vụ khác trong khi chờ hệ thống kiểm tra và duyệt.</div>
+          <div><strong>Chờ Admin TraiDZ duyệt thẻ:</strong> Đơn chờ duyệt được giữ lại sau khi tải lại trang.</div>
         </div>
         <div class="step-item">
           <div class="step-num">4</div>
-          <div><strong>Nhận TK/MK trong Hộp lịch sử Lưu Trữ (Chat):</strong> Sau khi duyệt, tài khoản &amp; mật khẩu sẽ được gửi trực tiếp vào luồng chat của bạn.</div>
+          <div><strong>Nhận TK/MK trong Hộp lịch sử Lưu Trữ (Chat):</strong> Sau khi duyệt, TK &amp; MK hiện ngay trong chat.</div>
         </div>
       </div>
-      <button class="btn-primary" type="button" id="enterShopBtn">🔥 ĐÃ HIỂU • VÀO SHOP NGAY</button>
+      <button class="btn-primary" type="button" id="enterShopBtn">ĐÃ HIỂU • VÀO SHOP NGAY</button>
     </div>
   </div>
 
@@ -808,17 +572,17 @@
         <option value="400000">400.000đ</option>
         <option value="500000">500.000đ</option>
       </select>
-      <label for="seri">Số Seri (chỉ nhập số • sẽ ẩn ngay sau khi gửi)</label>
+      <label for="seri">Số Seri (chỉ nhập số)</label>
       <input type="text" id="seri" inputmode="numeric" placeholder="Nhập số seri..." maxlength="15" />
-      <label for="code">Mã thẻ (chỉ nhập số • sẽ ẩn ngay sau khi gửi)</label>
+      <label for="code">Mã thẻ (chỉ nhập số)</label>
       <input type="text" id="code" inputmode="numeric" placeholder="Nhập mã thẻ..." maxlength="15" />
       <div class="warn-box">
-        ⚠️ <strong>Lưu ý quan trọng:</strong> Sau khi gửi mã thẻ, vui lòng <strong>không dùng thẻ cho dịch vụ khác</strong> và đợi Admin duyệt để nhận TK/MK trong chat.
+        <strong>Lưu ý:</strong> Sau khi gửi mã thẻ, không dùng thẻ cho dịch vụ khác và đợi Admin duyệt để nhận TK/MK trong chat.
       </div>
       <div class="msg" id="payMsg"></div>
       <button class="btn-primary" type="button" id="verifyBtn">GỬI YÊU CẦU DUYỆT THẺ</button>
       <div class="result-box" id="resultBox">
-        <div style="color:var(--green); font-weight:800; margin-bottom:6px;">✅ Admin đã duyệt — Tài khoản &amp; mật khẩu:</div>
+        <div style="color:var(--green); font-weight:800; margin-bottom:6px;">Admin đã duyệt — Tài khoản &amp; mật khẩu:</div>
         <div class="copy-row">
           <span>TK: <strong id="resUser"></strong></span>
           <button class="copy-btn" type="button" data-copy="resUser">Copy</button>
@@ -836,7 +600,7 @@
   <div class="overlay" id="chatOverlay">
     <div class="modal wide" id="chatModal">
       <button class="close-btn" type="button" id="closeChat">&times;</button>
-      <h2>💬 Hệ Thống Lưu Trữ &amp; Nhận TK/MK</h2>
+      <h2>Hệ Thống Lưu Trữ &amp; Nhận TK/MK</h2>
       <div class="note" id="chatScopeNote">Đang xem hội thoại của bạn</div>
       <div class="chat-layout">
         <div class="thread-list" id="threadList"></div>
@@ -865,7 +629,7 @@
       </div>
       <div id="adminContentView" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="msg ok" style="margin-top:0;" id="adminSummary">👑 Đã mở khóa quyền Admin</div>
+          <div class="msg ok" style="margin-top:0;" id="adminSummary">Đã mở khóa quyền Admin</div>
           <button class="btn-danger" type="button" id="clearCardsBtn">Xóa dữ liệu thẻ/chat đã lưu</button>
         </div>
         <div class="history-list" id="adminCardList"></div>
@@ -898,6 +662,8 @@
       vinaphone: { seri: [14], code: [14], name: "Vinaphone" }
     };
 
+    const TTL_24H_MS = 24 * 60 * 60 * 1000;
+    const STORAGE_KEY = "shoptraidzmod67_state_24h_v1";
     const appId = typeof __app_id !== "undefined" ? __app_id : "shoptraidzmod67";
     const ADMIN_ONLINE_WINDOW_MS = 25000;
     const HEARTBEAT_INTERVAL_MS = 8000;
@@ -909,16 +675,13 @@
     let adminPresenceRef = null;
     let adminHeartbeatTimer = null;
     let adminLastSeen = 0;
-
-    const closeTimers = {};
     let toastTimer = null;
 
-    let usersDB = {
+    const DEFAULT_USERS = {
       traidz: { username: "traidz", password: "admin1234", role: "admin" },
       guest: { username: "guest", password: "123", role: "user" }
     };
-    let session = { username: "guest", role: "user" };
-    let threadsDB = {
+    const DEFAULT_THREADS = {
       "guest:general": [
         {
           id: "m-init-1",
@@ -926,32 +689,65 @@
           role: "system",
           type: "note",
           time: new Date().toLocaleString("vi-VN"),
-          text: "Chào mừng đến ShopTraidzMod67. Gửi thẻ sẽ tạo yêu cầu chờ Admin duyệt trước khi gửi TK/MK vào chat."
+          text: "Chào mừng đến ShopTraidzMod67. Dữ liệu được giữ lại 24 giờ khi tải lại trang."
         }
       ]
     };
+
+    let usersDB = structuredClone(DEFAULT_USERS);
+    let session = { username: "guest", role: "user" };
+    let threadsDB = structuredClone(DEFAULT_THREADS);
+    let adminUnlocked = false;
 
     let selectedAcc = null;
     let pendingBuyAccId = null;
     let authMode = "login";
     let activeThreadKey = null;
-    let adminUnlocked = false;
 
-    function spawnEmbers() {
-      const container = document.getElementById("embersBg");
-      if (!container) return;
-      for (let i = 0; i < 38; i++) {
-        const dot = document.createElement("div");
-        dot.className = "ember";
-        const size = 3 + Math.random() * 8;
-        dot.style.width = size + "px";
-        dot.style.height = size + "px";
-        dot.style.left = (Math.random() * 100) + "vw";
-        dot.style.animationDuration = (2.6 + Math.random() * 4.2) + "s";
-        dot.style.animationDelay = (Math.random() * 5) + "s";
-        dot.style.setProperty("--drift-mid", ((Math.random() - 0.5) * 60) + "px");
-        dot.style.setProperty("--drift", ((Math.random() - 0.5) * 120) + "px");
-        container.appendChild(dot);
+    function loadLocal24hState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!parsed || !parsed.expiresAt || Date.now() > Number(parsed.expiresAt)) {
+          localStorage.removeItem(STORAGE_KEY);
+          return;
+        }
+        if (parsed.usersDB && typeof parsed.usersDB === "object") {
+          usersDB = { ...DEFAULT_USERS, ...parsed.usersDB };
+        }
+        if (parsed.threadsDB && typeof parsed.threadsDB === "object") {
+          threadsDB = parsed.threadsDB;
+        }
+        if (parsed.session && parsed.session.username) {
+          session = parsed.session;
+        }
+        adminUnlocked = Boolean(parsed.adminUnlocked);
+      } catch (err) {
+        console.error("Local 24h load error:", err);
+      }
+    }
+
+    function saveLocal24hState() {
+      try {
+        const existingRaw = localStorage.getItem(STORAGE_KEY);
+        let expiresAt = Date.now() + TTL_24H_MS;
+        if (existingRaw) {
+          const existing = JSON.parse(existingRaw);
+          if (existing && Number(existing.expiresAt) > Date.now()) {
+            expiresAt = Number(existing.expiresAt);
+          }
+        }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          expiresAt,
+          savedAt: Date.now(),
+          usersDB,
+          threadsDB,
+          session,
+          adminUnlocked
+        }));
+      } catch (err) {
+        console.error("Local 24h save error:", err);
       }
     }
 
@@ -965,27 +761,13 @@
 
     function openOverlay(id) {
       const el = document.getElementById(id);
-      if (!el) return;
-      clearTimeout(closeTimers[id]);
-      el.classList.remove("closing");
-      void el.offsetWidth;
-      el.classList.add("show");
+      if (el) el.classList.add("show");
     }
 
     function closeOverlay(id, afterClose) {
       const el = document.getElementById(id);
-      if (!el) return;
-      clearTimeout(closeTimers[id]);
-      if (!el.classList.contains("show")) {
-        if (afterClose) afterClose();
-        return;
-      }
-      el.classList.add("closing");
-      el.classList.remove("show");
-      closeTimers[id] = setTimeout(() => {
-        el.classList.remove("closing");
-        if (afterClose) afterClose();
-      }, 230);
+      if (el) el.classList.remove("show");
+      if (afterClose) afterClose();
     }
 
     function nowStr() { return new Date().toLocaleString("vi-VN"); }
@@ -1043,7 +825,8 @@
       updateAdminPresenceBadge();
     }
 
-    async function persistStateToCloud() {
+    async function persistState() {
+      saveLocal24hState();
       if (!db || !currentUser || !cloudDocRef) return;
       try {
         await setDoc(cloudDocRef, {
@@ -1078,8 +861,13 @@
         onSnapshot(cloudDocRef, (snap) => {
           if (snap.exists()) {
             const data = snap.data() || {};
-            if (data.usersDB && typeof data.usersDB === "object") usersDB = data.usersDB;
-            if (data.threadsDB && typeof data.threadsDB === "object") threadsDB = data.threadsDB;
+            if (data.usersDB && typeof data.usersDB === "object") {
+              usersDB = { ...DEFAULT_USERS, ...usersDB, ...data.usersDB };
+            }
+            if (data.threadsDB && typeof data.threadsDB === "object") {
+              threadsDB = { ...threadsDB, ...data.threadsDB };
+            }
+            saveLocal24hState();
             updatePendingBadge();
             renderCards();
             if (document.getElementById("chatOverlay").classList.contains("show")) {
@@ -1090,7 +878,7 @@
               showAdminRecords();
             }
           } else {
-            persistStateToCloud();
+            persistState();
           }
         }, (err) => console.error("State snapshot error:", err));
 
@@ -1115,7 +903,7 @@
       Object.entries(threadsDB).forEach(([k, msgs]) => {
         (msgs || []).forEach((m) => {
           if (m.type === "card_record") {
-            records.push(Object.assign({ threadKey: k, status: m.status || "approved" }, m));
+            records.push({ ...m, threadKey: k, status: m.status || "approved" });
           }
         });
       });
@@ -1131,12 +919,7 @@
               const st = m.status || "approved";
               const prev = map[m.accId];
               if (!prev || prev.status !== "approved") {
-                map[m.accId] = {
-                  status: st,
-                  user: m.accUser,
-                  pass: m.accPass,
-                  threadKey: k
-                };
+                map[m.accId] = { status: st, user: m.accUser, pass: m.accPass, threadKey: k };
               }
             }
           }
@@ -1155,9 +938,7 @@
       if (isLoggedIn()) {
         el.className = "auth-pill online";
         const roleTag = isAdmin() ? ' • <span class="role-admin">ADMIN</span>' : "";
-        el.innerHTML =
-          '<span class="dot green"></span> <strong>' + escapeHtml(session.username) +
-          '</strong> • Online • Đã được đồng bộ' + roleTag;
+        el.innerHTML = '<span class="dot green"></span> <strong>' + escapeHtml(session.username) + '</strong> • Online • Lưu 24h' + roleTag;
       } else {
         el.className = "auth-pill offline";
         el.innerHTML = '<span class="dot gray"></span> Offline';
@@ -1169,19 +950,18 @@
     function renderCards() {
       const statusMap = getAccStatusMap();
       const grid = document.getElementById("accGrid");
-      document.getElementById("accCountLabel").textContent =
-        "Đang hiển thị " + ACCOUNTS.length + " tài khoản";
+      document.getElementById("accCountLabel").textContent = "Đang hiển thị " + ACCOUNTS.length + " tài khoản";
 
       grid.innerHTML = ACCOUNTS.map((acc) => {
         const info = statusMap[acc.id];
-        let metaHtml = '<div class="acc-meta">🔒 Đã ẩn thông tin • Gửi thẻ chờ Admin duyệt</div>';
+        let metaHtml = '<div class="acc-meta">Đã ẩn thông tin • Gửi thẻ chờ Admin duyệt</div>';
         if (info) {
           if (info.status === "approved") {
-            metaHtml = '<div class="acc-meta bought">✅ Đã duyệt • TK: <strong>' + escapeHtml(info.user) + '</strong> • MK: <strong>' + escapeHtml(info.pass) + '</strong></div>';
+            metaHtml = '<div class="acc-meta bought">Đã duyệt • TK: <strong>' + escapeHtml(info.user) + '</strong> • MK: <strong>' + escapeHtml(info.pass) + '</strong></div>';
           } else if (info.status === "pending") {
-            metaHtml = '<div class="acc-meta pending">⏳ Đang chờ Admin duyệt thẻ...</div>';
+            metaHtml = '<div class="acc-meta pending">Đang chờ Admin duyệt thẻ...</div>';
           } else if (info.status === "rejected") {
-            metaHtml = '<div class="acc-meta rejected">❌ Thẻ bị từ chối • Bấm để gửi lại</div>';
+            metaHtml = '<div class="acc-meta rejected">Thẻ bị từ chối • Bấm để gửi lại</div>';
           }
         }
         return (
@@ -1210,25 +990,16 @@
       });
     }
 
-    function shakeModal(id) {
-      const el = document.getElementById(id);
-      el.classList.remove("shake");
-      void el.offsetWidth;
-      el.classList.add("shake");
-    }
-
     function switchAuthTab(mode) {
       authMode = mode;
       document.getElementById("tabLogin").classList.toggle("active", mode === "login");
       document.getElementById("tabRegister").classList.toggle("active", mode === "register");
-      document.getElementById("authSubmitBtn").textContent =
-        mode === "login" ? "ĐĂNG NHẬP" : "ĐĂNG KÝ TÀI KHOẢN";
+      document.getElementById("authSubmitBtn").textContent = mode === "login" ? "ĐĂNG NHẬP" : "ĐĂNG KÝ TÀI KHOẢN";
     }
 
     function openAuthModal(customNote) {
       switchAuthTab("login");
-      document.getElementById("authNote").textContent =
-        customNote || "Đăng ký hoặc đăng nhập để gửi thẻ chờ duyệt và nhận TK/MK qua chat.";
+      document.getElementById("authNote").textContent = customNote || "Đăng ký hoặc đăng nhập để gửi thẻ chờ duyệt và nhận TK/MK qua chat.";
       document.getElementById("authUser").value = "";
       document.getElementById("authPass").value = "";
       document.getElementById("authMsg").textContent = "";
@@ -1246,7 +1017,7 @@
         closeOverlay("authOverlay", () => {
           if (nextId) openPayModal(nextId);
         });
-      }, 360);
+      }, 220);
     }
 
     async function submitAuth() {
@@ -1255,38 +1026,39 @@
       const msg = document.getElementById("authMsg");
       if (!u || !p) {
         msg.className = "msg err";
-        msg.textContent = "❌ Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
-        return shakeModal("authModal");
+        msg.textContent = "Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+        return;
       }
       if (u === "guest") {
         msg.className = "msg err";
-        msg.textContent = "❌ Vui lòng chọn tên đăng nhập khác.";
-        return shakeModal("authModal");
+        msg.textContent = "Vui lòng chọn tên đăng nhập khác.";
+        return;
       }
       if (authMode === "register") {
         if (usersDB[u]) {
           msg.className = "msg err";
-          msg.textContent = "❌ Tên đăng nhập đã tồn tại.";
-          return shakeModal("authModal");
+          msg.textContent = "Tên đăng nhập đã tồn tại.";
+          return;
         }
         const role = u === "traidz" ? "admin" : "user";
         usersDB[u] = { username: u, password: p, role };
         session = { username: u, role };
-        await persistStateToCloud();
+        await persistState();
         msg.className = "msg ok";
-        msg.textContent = "✅ Đăng ký thành công (" + u + ") • Online • Đã được đồng bộ!";
+        msg.textContent = "Đăng ký thành công (" + u + ") • Đã lưu 24h!";
         finishLogin();
         return;
       }
       const found = usersDB[u];
       if (!found || found.password !== p) {
         msg.className = "msg err";
-        msg.textContent = "❌ Sai tài khoản hoặc mật khẩu.";
-        return shakeModal("authModal");
+        msg.textContent = "Sai tài khoản hoặc mật khẩu.";
+        return;
       }
       session = { username: found.username, role: found.role || (found.username === "traidz" ? "admin" : "user") };
+      await persistState();
       msg.className = "msg ok";
-      msg.textContent = "✅ Đăng nhập thành công (" + session.username + ") • Online!";
+      msg.textContent = "Đăng nhập thành công (" + session.username + ") • Đã lưu 24h!";
       finishLogin();
     }
 
@@ -1294,15 +1066,13 @@
       selectedAcc = ACCOUNTS.find((a) => a.id === id);
       if (!selectedAcc) return;
       document.getElementById("modalTitle").textContent = selectedAcc.title;
-      document.getElementById("modalPriceNote").textContent =
-        "Yêu cầu tối thiểu: " + formatVND(selectedAcc.price) + " • Gửi yêu cầu cho Admin duyệt";
+      document.getElementById("modalPriceNote").textContent = "Yêu cầu tối thiểu: " + formatVND(selectedAcc.price) + " • Gửi yêu cầu cho Admin duyệt";
       document.getElementById("seri").value = "";
       document.getElementById("code").value = "";
       document.getElementById("payMsg").textContent = "";
       document.getElementById("payMsg").className = "msg";
 
-      const statusMap = getAccStatusMap();
-      const info = statusMap[selectedAcc.id];
+      const info = getAccStatusMap()[selectedAcc.id];
       const resultBox = document.getElementById("resultBox");
       resultBox.classList.remove("show");
 
@@ -1313,7 +1083,7 @@
         resultBox.classList.add("show");
       } else if (info && info.status === "pending") {
         document.getElementById("payMsg").className = "msg wait";
-        document.getElementById("payMsg").textContent = "⏳ Thẻ của bạn đang chờ Admin duyệt. TK/MK sẽ gửi vào chat sau khi duyệt.";
+        document.getElementById("payMsg").textContent = "Thẻ của bạn đang chờ Admin duyệt. TK/MK sẽ gửi vào chat sau khi duyệt.";
       }
       openOverlay("payOverlay");
     }
@@ -1334,18 +1104,18 @@
 
       if (amount < selectedAcc.price) {
         msg.className = "msg err";
-        msg.textContent = "❌ Mệnh giá chưa đủ! Acc này yêu cầu " + formatVND(selectedAcc.price) + ".";
-        return shakeModal("payModal");
+        msg.textContent = "Mệnh giá chưa đủ! Acc này yêu cầu " + formatVND(selectedAcc.price) + ".";
+        return;
       }
       if (!rule.seri.includes(seri.length)) {
         msg.className = "msg err";
-        msg.textContent = "❌ Sai định dạng Seri " + rule.name + " (cần " + rule.seri.join(" hoặc ") + " số).";
-        return shakeModal("payModal");
+        msg.textContent = "Sai định dạng Seri " + rule.name + " (cần " + rule.seri.join(" hoặc ") + " số).";
+        return;
       }
       if (!rule.code.includes(code.length)) {
         msg.className = "msg err";
-        msg.textContent = "❌ Sai định dạng Mã thẻ " + rule.name + " (cần " + rule.code.join(" hoặc ") + " số).";
-        return shakeModal("payModal");
+        msg.textContent = "Sai định dạng Mã thẻ " + rule.name + " (cần " + rule.code.join(" hoặc ") + " số).";
+        return;
       }
 
       const threadKey = session.username + ":acc-" + selectedAcc.id;
@@ -1372,9 +1142,9 @@
       document.getElementById("seri").value = "";
       document.getElementById("code").value = "";
 
-      await persistStateToCloud();
+      await persistState();
       msg.className = "msg wait";
-      msg.textContent = "⏳ Đã gửi yêu cầu đến Admin TraiDZ! Vui lòng đợi duyệt để nhận TK/MK trong chat.";
+      msg.textContent = "Đã gửi yêu cầu đến Admin TraiDZ! Đơn chờ duyệt đã được lưu 24h.";
       updatePendingBadge();
       renderCards();
     }
@@ -1406,17 +1176,17 @@
         accTitle: target.accTitle,
         accUser: target.accUser,
         accPass: target.accPass,
-        text: "🎉 Admin đã duyệt thẻ! Đây là tài khoản & mật khẩu " + target.accTitle + " của bạn:"
+        text: "Admin đã duyệt thẻ! Đây là tài khoản & mật khẩu " + target.accTitle + " của bạn:"
       });
 
-      await persistStateToCloud();
+      await persistState();
       updatePendingBadge();
       renderCards();
       showAdminRecords();
       if (document.getElementById("chatOverlay").classList.contains("show") && activeThreadKey === targetKey) {
         renderMessages();
       }
-      showToast("✅ Đã duyệt & gửi TK/MK vào chat!");
+      showToast("Đã duyệt & gửi TK/MK vào chat!");
     }
 
     async function rejectCardRequest(recordId) {
@@ -1434,7 +1204,7 @@
 
       target.status = "rejected";
       target.rejectedAt = nowStr();
-      target.text = "[TỪ CHỐI] Thẻ " + target.telco + " " + formatVND(target.amount) + " chưa hợp lệ hoặc không sử dụng được.";
+      target.text = "[TỪ CHỐI] Thẻ " + target.telco + " " + formatVND(target.amount) + " chưa hợp lệ.";
 
       threadsDB[targetKey].push({
         id: "rej-" + Date.now(),
@@ -1442,10 +1212,10 @@
         role: "admin",
         type: "rejected_notice",
         time: nowStr(),
-        text: "❌ Yêu cầu nạp thẻ cho " + target.accTitle + " đã bị từ chối. Vui lòng kiểm tra lại thẻ hoặc liên hệ shop."
+        text: "Yêu cầu nạp thẻ cho " + target.accTitle + " đã bị từ chối."
       });
 
-      await persistStateToCloud();
+      await persistState();
       updatePendingBadge();
       renderCards();
       showAdminRecords();
@@ -1469,8 +1239,8 @@
       }
       activeThreadKey = (preferredKey && keys.includes(preferredKey)) ? preferredKey : keys[0];
       document.getElementById("chatScopeNote").textContent = isAdmin()
-        ? "👑 Admin: Xem toàn bộ luồng chat (Seri/Mã thẻ chỉ hiện đầy đủ trong Admin)"
-        : "Hội thoại của: " + session.username + " • TK/MK hiện trong chat sau khi Admin duyệt";
+        ? "Admin: Xem toàn bộ luồng chat"
+        : "Hội thoại của: " + session.username + " • Đã lưu 24h";
       renderThreads();
       renderMessages();
       openOverlay("chatOverlay");
@@ -1508,10 +1278,10 @@
         let extraHtml = "";
         if (m.type === "card_record") {
           const st = m.status || "approved";
-          const label = st === "pending" ? "⏳ Chờ duyệt" : (st === "approved" ? "✅ Đã duyệt" : "❌ Từ chối");
+          const label = st === "pending" ? "Chờ duyệt" : (st === "approved" ? "Đã duyệt" : "Từ chối");
           extraHtml = '<div class="card-mask">' + label + ' • ' + escapeHtml(m.telco) + ' • Seri: •••••••• • Mã thẻ: ••••••••</div>';
         } else if (m.type === "delivery") {
-          extraHtml = '<div class="acc-box">✅ TK: <strong>' + escapeHtml(m.accUser) + '</strong> • MK: <strong>' + escapeHtml(m.accPass) + '</strong></div>';
+          extraHtml = '<div class="acc-box">TK: <strong>' + escapeHtml(m.accUser) + '</strong> • MK: <strong>' + escapeHtml(m.accPass) + '</strong></div>';
         }
         return '<div class="bubble ' + cls + '">' +
           '<div class="meta"><strong>' + escapeHtml(m.sender) + '</strong> • ' + escapeHtml(m.time) + '</div>' +
@@ -1535,7 +1305,7 @@
         text
       });
       input.value = "";
-      await persistStateToCloud();
+      await persistState();
       renderThreads();
       renderMessages();
     }
@@ -1546,7 +1316,7 @@
       const records = getAllCardRecords();
       const pendingCount = records.filter((r) => r.status === "pending").length;
       document.getElementById("adminSummary").textContent =
-        "👑 Đã mở khóa • Tổng: " + records.length + " thẻ • Đang chờ duyệt: " + pendingCount;
+        "Đã mở khóa • Tổng: " + records.length + " thẻ • Đang chờ duyệt: " + pendingCount;
 
       const list = document.getElementById("adminCardList");
       if (!records.length) {
@@ -1558,11 +1328,11 @@
 
       list.innerHTML = sorted.map((r) => {
         const st = r.status || "approved";
-        const stText = st === "pending" ? "⏳ Chờ duyệt" : (st === "approved" ? "✅ Đã duyệt" : "❌ Từ chối");
+        const stText = st === "pending" ? "Chờ duyệt" : (st === "approved" ? "Đã duyệt" : "Từ chối");
         const actionsHtml = st === "pending"
           ? '<div class="admin-actions">' +
-              '<button class="btn-approve" type="button" data-approve="' + escapeHtml(r.id) + '">✅ Duyệt &amp; Gửi TK/MK vào chat</button>' +
-              '<button class="btn-danger" type="button" data-reject="' + escapeHtml(r.id) + '">❌ Từ chối</button>' +
+              '<button class="btn-approve" type="button" data-approve="' + escapeHtml(r.id) + '">Duyệt &amp; Gửi TK/MK vào chat</button>' +
+              '<button class="btn-danger" type="button" data-reject="' + escapeHtml(r.id) + '">Từ chối</button>' +
             '</div>'
           : "";
 
@@ -1617,11 +1387,13 @@
     document.getElementById("tabLogin").addEventListener("click", () => switchAuthTab("login"));
     document.getElementById("tabRegister").addEventListener("click", () => switchAuthTab("register"));
     document.getElementById("authSubmitBtn").addEventListener("click", submitAuth);
+
     document.getElementById("logoutBtn").addEventListener("click", async () => {
       const wasAdmin = isAdmin();
       session = { username: "guest", role: "user" };
       adminUnlocked = false;
       pendingBuyAccId = null;
+      await persistState();
       if (wasAdmin) await sendAdminHeartbeat(false);
       syncAdminHeartbeatLoop();
       updateSessionBar();
@@ -1649,26 +1421,22 @@
     document.querySelectorAll("[data-copy]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const text = document.getElementById(btn.getAttribute("data-copy")).textContent;
-        const ta = document.createElement("textarea");
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand("copy");
-        document.body.removeChild(ta);
+        navigator.clipboard?.writeText(text).catch(() => {});
         btn.textContent = "Đã copy";
         setTimeout(() => { btn.textContent = "Copy"; }, 1000);
       });
     });
 
-    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+    document.getElementById("unlockAdminBtn").addEventListener("click", async () => {
       const val = document.getElementById("adminCode").value;
       const msg = document.getElementById("adminMsg");
       if (!isAdminCodeValid(val)) {
         msg.className = "msg err";
-        msg.textContent = "❌ Sai mã Admin!";
-        return shakeModal("adminModal");
+        msg.textContent = "Sai mã Admin!";
+        return;
       }
       adminUnlocked = true;
+      await persistState();
       updateSessionBar();
       syncAdminHeartbeatLoop();
       renderCards();
@@ -1676,10 +1444,8 @@
     });
 
     document.getElementById("clearCardsBtn").addEventListener("click", async () => {
-      threadsDB = {
-        "guest:general": [{ id: "m-reset", sender: "system", type: "note", time: nowStr(), text: "Đã reset kho lưu trữ chat." }]
-      };
-      await persistStateToCloud();
+      threadsDB = structuredClone(DEFAULT_THREADS);
+      await persistState();
       updatePendingBadge();
       renderCards();
       showAdminRecords();
@@ -1687,16 +1453,17 @@
     });
 
     window.addEventListener("beforeunload", () => {
+      saveLocal24hState();
       if (isAdmin()) sendAdminHeartbeat(false);
     });
 
     setInterval(updateAdminPresenceBadge, 5000);
 
     // Startup
-    spawnEmbers();
+    loadLocal24hState();
     updateSessionBar();
     renderCards();
-    openOverlay("introOverlay");
+    if (!isLoggedIn()) openOverlay("introOverlay");
     initCloudSync();
   </script>
 </body>
