@@ -3,77 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ShopTraidzMod67 - NEON + CHAT STORE</title>
+  <title>ShopTraidzMod67 - PURPLE BLAZING FIRE</title>
   <style>
     :root {
-      --bg: #05050d;
-      --card-bg: rgba(16, 18, 38, 0.88);
-      --cyan: #00f0ff;
-      --magenta: #ff00d4;
-      --yellow: #ffe600;
-      --purple: #9d00ff;
-      --red: #ff2a5f;
+      --bg: #07020f;
+      --card-bg: rgba(24, 9, 44, 0.9);
+      --violet-bright: #e0aaff;
+      --violet: #c77dff;
+      --purple: #9d4edd;
+      --purple-deep: #5a189a;
+      --purple-neon: #bf00ff;
+      --magenta: #d500f9;
+      --yellow: #f0abfc;
+      --red: #ff3b9a;
       --green: #00ff9d;
-      --text: #eef6ff;
+      --text: #faf2ff;
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; }
 
     body {
       background:
-        radial-gradient(circle at 15% 15%, rgba(157, 0, 255, 0.22), transparent 40%),
-        radial-gradient(circle at 85% 20%, rgba(0, 240, 255, 0.18), transparent 40%),
-        radial-gradient(circle at 50% 90%, rgba(255, 0, 212, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 0%, rgba(191, 0, 255, 0.36), transparent 44%),
+        radial-gradient(circle at 12% 24%, rgba(123, 44, 191, 0.32), transparent 44%),
+        radial-gradient(circle at 88% 22%, rgba(213, 0, 249, 0.28), transparent 42%),
+        radial-gradient(circle at 50% 95%, rgba(157, 78, 221, 0.34), transparent 46%),
         var(--bg);
       color: var(--text);
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 20px 14px 64px;
+      overflow-x: hidden;
     }
 
+    /* Purple Grid Overlay */
     body::before {
       content: "";
       position: fixed;
       inset: 0;
       background-image:
-        linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
-      background-size: 36px 36px;
+        linear-gradient(rgba(191, 0, 255, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(157, 78, 221, 0.07) 1px, transparent 1px);
+      background-size: 34px 34px;
       pointer-events: none;
       z-index: 0;
     }
 
-    .container { position: relative; z-index: 1; max-width: 1140px; margin: 0 auto; }
+    /* Intense Rising Purple Embers */
+    .embers-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-    header { text-align: center; margin-bottom: 24px; }
+    .ember {
+      position: absolute;
+      bottom: -30px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #ffffff 0%, #e0aaff 22%, #bf00ff 55%, rgba(90, 24, 154, 0) 100%);
+      box-shadow: 0 0 12px #d500f9, 0 0 24px #9d4edd;
+      opacity: 0;
+      animation: purpleEmberRise linear infinite;
+    }
 
-    .title {
-      font-size: clamp(2rem, 5vw, 3.2rem);
+    @keyframes purpleEmberRise {
+      0% { transform: translateY(0) translateX(0) scale(1.1); opacity: 0; }
+      12% { opacity: 1; }
+      55% { transform: translateY(-55vh) translateX(var(--drift-mid, -22px)) scale(0.9); opacity: 0.9; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(-112vh) translateX(var(--drift, 45px)) scale(0.18); opacity: 0; }
+    }
+
+    /* Blazing Molten Purple Iron Logo */
+    .fire-logo-wrap {
+      position: relative;
+      display: inline-block;
+      padding: 10px 18px;
+    }
+
+    .fire-logo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: -6px -14px;
+      background: radial-gradient(ellipse at 50% 65%, rgba(213, 0, 249, 0.55), rgba(123, 44, 191, 0.32) 45%, transparent 72%);
+      filter: blur(18px);
+      z-index: 1;
+      animation: auraRoar 1.2s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    .fire-logo {
+      font-size: clamp(2rem, 6.2vw, 3.7rem);
       font-weight: 900;
+      text-transform: uppercase;
       letter-spacing: 3px;
-      background: linear-gradient(90deg, var(--cyan), var(--magenta), var(--yellow));
+      line-height: 1.08;
+      background: linear-gradient(180deg, #ffffff 0%, #f3d5ff 18%, #d500f9 46%, #7b2cbf 74%, #e0aaff 100%);
+      background-size: 100% 240%;
       -webkit-background-clip: text;
+      background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 14px rgba(0, 240, 255, 0.55));
+      -webkit-text-stroke: 1.5px rgba(243, 213, 255, 0.65);
+      filter:
+        drop-shadow(0 0 10px rgba(213, 0, 249, 1))
+        drop-shadow(0 0 28px rgba(157, 78, 221, 0.95))
+        drop-shadow(0 -8px 22px rgba(191, 0, 255, 0.9))
+        drop-shadow(0 6px 14px rgba(0, 0, 0, 0.95));
+      animation: moltenPurplePulse 1.1s ease-in-out infinite alternate, magmaPurpleFlow 2.1s linear infinite, fireShake 3.2s ease-in-out infinite;
+      position: relative;
+      z-index: 2;
     }
 
-    .subtitle { margin-top: 8px; color: #b7c8e8; font-size: 0.95rem; }
+    .fire-logo.compact {
+      font-size: clamp(1.55rem, 5vw, 2.55rem);
+      letter-spacing: 2px;
+    }
 
-    .auth-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 12px;
-      padding: 6px 14px;
+    .fire-glow-bar {
+      height: 6px;
+      width: 88%;
+      margin: 8px auto 0;
       border-radius: 999px;
-      background: rgba(13, 16, 36, 0.92);
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      font-size: 0.86rem;
-      color: #d6e4ff;
+      background: linear-gradient(90deg, transparent, #7b2cbf, #e0aaff, #d500f9, #9d4edd, transparent);
+      box-shadow: 0 0 16px #d500f9, 0 0 34px #9d4edd;
+      animation: glowWidth 1.25s ease-in-out infinite alternate;
+      position: relative;
+      z-index: 2;
     }
 
-    .auth-pill .role-admin { color: var(--yellow); font-weight: 800; }
+    @keyframes auraRoar {
+      0% { transform: scale(0.95) translateY(2px); opacity: 0.72; }
+      100% { transform: scale(1.12) translateY(-6px); opacity: 1; }
+    }
 
-    .top-bar {
+    @keyframes moltenPurplePulse {
+      0% {
+        filter:
+          drop-shadow(0 0 9px rgba(213, 0, 249, 0.95))
+          drop-shadow(0 0 24px rgba(123, 44, 191, 0.85))
+          drop-shadow(0 -5px 16px rgba(191, 0, 255, 0.8))
+          drop-shadow(0 5px 12px rgba(0, 0, 0, 0.9));
+        transform: scale(1);
+      }
+      100% {
+        filter:
+          drop-shadow(0 0 18px rgba(243, 213, 255, 1))
+          drop-shadow(0 0 40px rgba(213, 0, 249, 1))
+          drop-shadow(0 -14px 34px rgba(157, 78, 221, 1))
+          drop-shadow(0 8px 18px rgba(0, 0, 0, 0.95));
+        transform: scale(1.035);
+      }
+    }
+
+    @keyframes magmaPurpleFlow {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 0% 100%; }
+      100% { background-position: 0% 0%; }
+    }
+
+    @keyframes fireShake {
+      0%, 100% { transform: translateY(0) scale(1); }
+      25% { transform: translateY(-2px) scale(1.02) rotate(-0.4deg); }
+      50% { transform: translateY(1px) scale(1.01) rotate(0.3deg); }
+      75% { transform: translateY(-3px) scale(1.03) rotate(-0.2deg); }
+    }
+
+    @keyframes glowWidth {
+      0% { opacity: 0.72; width: 72%; }
+      100% { opacity: 1; width: 96%; }
+    }
+
+    .container { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 22px; }
+
+    .subtitle {
+      margin-top: 8px;
+      color: #ebd0ff;
+      font-size: 0.95rem;
+      text-shadow: 0 0 12px rgba(213, 0, 249, 0.65);
+    }
+
+    .status-strip {
       display: flex;
       justify-content: center;
       flex-wrap: wrap;
@@ -81,25 +193,74 @@
       margin-top: 14px;
     }
 
+    .auth-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(24, 9, 44, 0.92);
+      border: 1px solid rgba(199, 125, 255, 0.55);
+      font-size: 0.85rem;
+      color: #f3dcff;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.35);
+    }
+
+    .auth-pill.online { border-color: rgba(0, 255, 157, 0.65); color: var(--green); box-shadow: 0 0 14px rgba(0, 255, 157, 0.28); }
+    .auth-pill.offline { border-color: rgba(199, 125, 255, 0.4); color: #d8b4fe; }
+    .auth-pill .role-admin { color: #f5d0fe; font-weight: 900; text-shadow: 0 0 8px #d500f9; }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+    .dot.green { background: #00ff9d; box-shadow: 0 0 10px #00ff9d, 0 0 18px #00ff9d; animation: dotPulse 1.4s ease-in-out infinite alternate; }
+    .dot.red { background: #ff4d8d; box-shadow: 0 0 8px #ff4d8d; }
+    .dot.gray { background: #9ca3af; }
+
+    @keyframes dotPulse {
+      from { transform: scale(0.9); opacity: 0.78; }
+      to { transform: scale(1.22); opacity: 1; }
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 15px;
+    }
+
     .btn-outline {
       display: inline-block;
       text-decoration: none;
-      background: rgba(15, 20, 45, 0.85);
-      color: var(--cyan);
-      border: 1px solid var(--cyan);
+      background: rgba(28, 10, 52, 0.9);
+      color: var(--violet-bright);
+      border: 1px solid var(--violet);
       padding: 10px 16px;
       border-radius: 999px;
       cursor: pointer;
       font-weight: 700;
-      transition: 0.2s;
-      box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+      transition: transform 0.2s var(--ease-out), background 0.2s, color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 14px rgba(157, 78, 221, 0.35);
       font-size: 0.88rem;
     }
 
     .btn-outline:hover {
-      background: var(--cyan);
-      color: #05050d;
-      box-shadow: 0 0 20px var(--cyan);
+      transform: translateY(-2px);
+      background: linear-gradient(90deg, #9d4edd, #d500f9);
+      color: #ffffff;
+      box-shadow: 0 0 24px rgba(213, 0, 249, 0.8);
+    }
+
+    .btn-outline.fire-btn {
+      color: #ffffff;
+      border-color: #d500f9;
+      background: linear-gradient(90deg, rgba(123, 44, 191, 0.72), rgba(213, 0, 249, 0.65));
+      box-shadow: 0 0 18px rgba(213, 0, 249, 0.52);
     }
 
     .section-head {
@@ -111,10 +272,11 @@
       margin-top: 16px;
       padding: 12px 16px;
       border-radius: 14px;
-      background: rgba(13, 16, 36, 0.78);
-      border: 1px solid rgba(0, 240, 255, 0.22);
-      font-size: 0.92rem;
-      color: #cde0ff;
+      background: rgba(28, 10, 50, 0.84);
+      border: 1px solid rgba(199, 125, 255, 0.38);
+      font-size: 0.9rem;
+      color: #f3dcff;
+      box-shadow: 0 0 18px rgba(123, 44, 191, 0.22);
     }
 
     .grid {
@@ -126,11 +288,11 @@
 
     .card {
       background: var(--card-bg);
-      border: 1px solid rgba(0, 240, 255, 0.35);
+      border: 1px solid rgba(199, 125, 255, 0.42);
       border-radius: 16px;
       padding: 20px;
       cursor: pointer;
-      transition: transform 0.22s, box-shadow 0.22s, border-color 0.22s;
+      transition: transform 0.26s var(--ease-out), box-shadow 0.26s var(--ease-out), border-color 0.26s var(--ease-out);
       position: relative;
       overflow: hidden;
       backdrop-filter: blur(8px);
@@ -138,12 +300,13 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), 0 0 10px rgba(157, 78, 221, 0.2);
     }
 
     .card:hover {
-      transform: translateY(-5px);
-      border-color: var(--magenta);
-      box-shadow: 0 0 22px rgba(255, 0, 212, 0.4), 0 0 8px rgba(0, 240, 255, 0.35);
+      transform: translateY(-7px) scale(1.015);
+      border-color: #d500f9;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.65), 0 0 28px rgba(213, 0, 249, 0.65), 0 0 12px rgba(224, 170, 255, 0.45);
     }
 
     .badge {
@@ -155,141 +318,245 @@
       text-transform: uppercase;
       letter-spacing: 0.8px;
       margin-bottom: 10px;
-      background: rgba(0, 240, 255, 0.14);
-      border: 1px solid var(--cyan);
-      color: var(--cyan);
+      background: rgba(157, 78, 221, 0.2);
+      border: 1px solid var(--violet);
+      color: var(--violet-bright);
     }
 
-    .badge.vip { border-color: var(--yellow); color: var(--yellow); background: rgba(255, 230, 0, 0.12); }
-    .badge.hot { border-color: var(--magenta); color: var(--magenta); background: rgba(255, 0, 212, 0.14); }
+    .badge.vip { border-color: #f0abfc; color: #f5d0fe; background: rgba(213, 0, 249, 0.22); }
+    .badge.hot { border-color: #d500f9; color: #ffffff; background: rgba(191, 0, 255, 0.3); }
 
-    .card h3 { font-size: 1.06rem; margin-bottom: 4px; line-height: 1.35; color: #fff; }
-    .cat { font-size: 0.8rem; color: #9cb0d4; margin-bottom: 8px; }
+    .card h3 { font-size: 1.06rem; margin-bottom: 4px; line-height: 1.35; color: #ffffff; }
+    .cat { font-size: 0.8rem; color: #d8b4fe; margin-bottom: 8px; }
 
     .price {
       font-size: 1.38rem;
       font-weight: 900;
-      color: var(--yellow);
-      text-shadow: 0 0 10px rgba(255, 230, 0, 0.4);
+      color: #f5d0fe;
+      text-shadow: 0 0 14px rgba(213, 0, 249, 0.75);
     }
 
     .acc-meta {
-      background: rgba(0, 0, 0, 0.45);
-      border: 1px dashed rgba(0, 240, 255, 0.28);
+      background: rgba(10, 3, 20, 0.55);
+      border: 1px dashed rgba(199, 125, 255, 0.35);
       border-radius: 10px;
       padding: 10px;
       font-size: 0.84rem;
-      color: #c8d8f6;
+      color: #ead5ff;
       line-height: 1.5;
+    }
+
+    .acc-meta.pending {
+      border-style: solid;
+      border-color: #e879f9;
+      background: rgba(213, 0, 249, 0.14);
+      color: #f5d0fe;
+    }
+
+    .acc-meta.rejected {
+      border-style: solid;
+      border-color: var(--red);
+      background: rgba(255, 59, 154, 0.14);
+      color: #ffb8d9;
     }
 
     .acc-meta.bought {
       border-style: solid;
       border-color: var(--green);
-      background: rgba(0, 255, 157, 0.08);
+      background: rgba(0, 255, 157, 0.1);
       color: var(--green);
     }
 
+    /* Animated Overlay & Modal */
     .overlay {
       position: fixed;
       inset: 0;
-      background: rgba(3, 4, 12, 0.84);
-      backdrop-filter: blur(6px);
-      display: none;
+      background: rgba(6, 1, 14, 0);
+      backdrop-filter: blur(0px);
+      display: flex;
       align-items: center;
       justify-content: center;
-      padding: 16px;
+      padding: 14px;
       z-index: 100;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.24s var(--ease-out), backdrop-filter 0.24s var(--ease-out), background 0.24s var(--ease-out), visibility 0s linear 0.24s;
     }
 
-    .overlay.show { display: flex; }
+    .overlay.show {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      background: rgba(6, 1, 14, 0.88);
+      backdrop-filter: blur(9px);
+      transition: opacity 0.26s var(--ease-out), backdrop-filter 0.26s var(--ease-out), background 0.26s var(--ease-out), visibility 0s;
+    }
 
     .modal {
       width: 100%;
-      max-width: 460px;
-      background: #0d1024;
-      border: 1px solid var(--cyan);
+      max-width: 470px;
+      background: #140726;
+      border: 1px solid #c77dff;
       border-radius: 18px;
       padding: 24px;
-      box-shadow: 0 0 32px rgba(0, 240, 255, 0.35), 0 0 14px rgba(255, 0, 212, 0.25);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.8), 0 0 38px rgba(191, 0, 255, 0.45);
       position: relative;
-      max-height: 90vh;
+      max-height: 92vh;
       overflow-y: auto;
+      opacity: 0;
+      transform: translateY(22px) scale(0.92);
+      transition: transform 0.3s var(--ease-out), opacity 0.24s var(--ease-out);
+      will-change: transform, opacity;
     }
 
-    .modal.wide { max-width: 840px; }
-    .modal.shake { animation: shake 0.32s ease; }
+    .overlay.show .modal { opacity: 1; transform: translateY(0) scale(1); }
+    .overlay.closing .modal { opacity: 0; transform: translateY(14px) scale(0.94); transition: transform 0.2s var(--ease-out), opacity 0.18s ease-in; }
+    .modal.wide { max-width: 880px; }
+    .modal.intro-modal {
+      max-width: 600px;
+      border: 1.5px solid #d500f9;
+      background: radial-gradient(circle at 50% 0%, rgba(191, 0, 255, 0.34), rgba(20, 7, 38, 0.98) 58%);
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.88), 0 0 50px rgba(213, 0, 249, 0.65);
+      text-align: center;
+    }
 
+    .step-list {
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 18px 0 20px;
+    }
+
+    .step-item {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: rgba(157, 78, 221, 0.12);
+      border: 1px solid rgba(199, 125, 255, 0.42);
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: #f8edff;
+    }
+
+    .step-num {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #e0aaff, #9d4edd, #d500f9);
+      color: #140221;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 14px rgba(213, 0, 249, 0.85);
+      font-size: 0.86rem;
+    }
+
+    .modal.shake { animation: shake 0.34s var(--ease-out); }
     @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
+      0%, 100% { transform: translateY(0) scale(1) translateX(0); }
+      20% { transform: translateY(0) scale(1) translateX(-9px); }
+      40% { transform: translateY(0) scale(1) translateX(9px); }
+      60% { transform: translateY(0) scale(1) translateX(-6px); }
+      80% { transform: translateY(0) scale(1) translateX(6px); }
+    }
+
+    @keyframes msgPop {
+      from { opacity: 0; transform: translateY(10px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     .close-btn {
       position: absolute;
       top: 14px;
       right: 16px;
-      background: none;
-      border: none;
-      color: #b7c8e8;
-      font-size: 1.5rem;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(199, 125, 255, 0.1);
+      border: 1px solid rgba(199, 125, 255, 0.45);
+      color: #f3dcff;
+      font-size: 1.35rem;
+      line-height: 1;
       cursor: pointer;
+      transition: transform 0.2s var(--ease-out), background 0.2s, color 0.2s;
     }
 
-    .modal h2 { font-size: 1.2rem; color: var(--cyan); margin-bottom: 6px; padding-right: 28px; }
-    .note { font-size: 0.82rem; color: var(--yellow); margin-bottom: 12px; }
+    .close-btn:hover { transform: rotate(90deg) scale(1.06); background: rgba(213, 0, 249, 0.35); color: #fff; }
+
+    .modal h2 { font-size: 1.2rem; color: #e0aaff; margin-bottom: 6px; padding-right: 36px; }
+    .note { font-size: 0.83rem; color: #e879f9; margin-bottom: 12px; }
 
     .warn-box {
       margin-top: 12px;
       padding: 10px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 42, 95, 0.6);
-      background: rgba(255, 42, 95, 0.1);
-      color: #ffd5df;
+      border: 1px solid rgba(255, 59, 154, 0.65);
+      background: rgba(255, 59, 154, 0.12);
+      color: #ffd6e9;
       font-size: 0.81rem;
       line-height: 1.45;
     }
 
-    label { display: block; font-size: 0.85rem; color: #c7d6f5; margin: 10px 0 4px; }
+    label { display: block; font-size: 0.85rem; color: #ebd5ff; margin: 10px 0 4px; }
 
     select, input {
       width: 100%;
       padding: 11px 12px;
       border-radius: 10px;
-      border: 1px solid rgba(0, 240, 255, 0.4);
-      background: #070916;
+      border: 1px solid rgba(199, 125, 255, 0.45);
+      background: #0c0418;
       color: #fff;
       font-size: 0.95rem;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
-    select:focus, input:focus {
-      border-color: var(--magenta);
-      box-shadow: 0 0 10px rgba(255, 0, 212, 0.35);
-    }
+    select:focus, input:focus { border-color: #d500f9; box-shadow: 0 0 12px rgba(213, 0, 249, 0.5); }
 
-    .msg { margin-top: 12px; font-size: 0.88rem; min-height: 20px; font-weight: 600; }
+    .msg { margin-top: 12px; font-size: 0.88rem; min-height: 20px; font-weight: 600; animation: msgPop 0.25s var(--ease-out); }
     .msg.err { color: var(--red); }
     .msg.ok { color: var(--green); }
+    .msg.wait { color: #f0abfc; }
 
     .btn-primary {
       width: 100%;
       margin-top: 14px;
-      padding: 12px;
+      padding: 13px;
       border: none;
       border-radius: 12px;
       font-size: 1rem;
-      font-weight: 800;
+      font-weight: 900;
+      letter-spacing: 0.6px;
       cursor: pointer;
-      color: #05050d;
-      background: linear-gradient(90deg, var(--cyan), var(--magenta));
-      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+      color: #ffffff;
+      background: linear-gradient(90deg, #7b2cbf, #d500f9, #9d4edd);
+      box-shadow: 0 0 24px rgba(213, 0, 249, 0.65);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 34px rgba(213, 0, 249, 0.95); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-approve {
+      background: rgba(0, 255, 157, 0.16);
+      color: var(--green);
+      border: 1px solid var(--green);
+      padding: 8px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 0.82rem;
     }
 
     .btn-danger {
-      background: rgba(255, 42, 95, 0.16);
-      color: var(--red);
+      background: rgba(255, 59, 154, 0.18);
+      color: #ff99cc;
       border: 1px solid var(--red);
       padding: 8px 12px;
       border-radius: 8px;
@@ -307,21 +574,15 @@
       display: none;
       font-size: 0.88rem;
       line-height: 1.5;
+      animation: msgPop 0.28s var(--ease-out);
     }
 
     .result-box.show { display: block; }
 
-    .copy-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      margin-top: 6px;
-    }
-
+    .copy-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
     .copy-btn {
-      background: var(--cyan);
-      color: #05050d;
+      background: linear-gradient(90deg, #9d4edd, #d500f9);
+      color: #fff;
       border: none;
       padding: 5px 10px;
       border-radius: 6px;
@@ -335,26 +596,19 @@
       flex: 1;
       padding: 9px;
       border-radius: 10px;
-      border: 1px solid rgba(0, 240, 255, 0.35);
-      background: #070916;
-      color: #b7c8e8;
+      border: 1px solid rgba(199, 125, 255, 0.4);
+      background: #0c0418;
+      color: #ebd5ff;
       font-weight: 700;
       cursor: pointer;
     }
-    .tab-btn.active { background: rgba(0, 240, 255, 0.18); color: var(--cyan); border-color: var(--cyan); }
+    .tab-btn.active { background: rgba(213, 0, 249, 0.24); color: #ffffff; border-color: #d500f9; }
 
-    .chat-layout {
-      display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 12px;
-      margin-top: 12px;
-      min-height: 360px;
-    }
-
+    .chat-layout { display: grid; grid-template-columns: 240px 1fr; gap: 12px; margin-top: 12px; min-height: 360px; }
     @media (max-width: 680px) { .chat-layout { grid-template-columns: 1fr; } }
 
     .thread-list {
-      border: 1px solid rgba(0, 240, 255, 0.25);
+      border: 1px solid rgba(199, 125, 255, 0.3);
       border-radius: 12px;
       padding: 8px;
       display: flex;
@@ -362,7 +616,7 @@
       gap: 6px;
       max-height: 380px;
       overflow-y: auto;
-      background: rgba(7, 9, 22, 0.75);
+      background: rgba(12, 4, 24, 0.85);
     }
 
     .thread-item {
@@ -370,116 +624,146 @@
       padding: 9px 10px;
       border-radius: 8px;
       border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.03);
-      color: #dce8ff;
+      background: rgba(255, 255, 255, 0.04);
+      color: #f3e8ff;
       cursor: pointer;
       font-size: 0.82rem;
     }
-
-    .thread-item.active, .thread-item:hover {
-      border-color: var(--cyan);
-      background: rgba(0, 240, 255, 0.12);
-    }
+    .thread-item.active, .thread-item:hover { border-color: #d500f9; background: rgba(213, 0, 249, 0.18); }
 
     .chat-panel {
-      border: 1px solid rgba(0, 240, 255, 0.25);
+      border: 1px solid rgba(199, 125, 255, 0.3);
       border-radius: 12px;
       padding: 12px;
       display: flex;
       flex-direction: column;
-      background: rgba(7, 9, 22, 0.75);
+      background: rgba(12, 4, 24, 0.85);
     }
 
-    .messages {
-      flex: 1;
-      max-height: 290px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      padding-right: 4px;
-    }
-
+    .messages { flex: 1; max-height: 290px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; padding-right: 4px; }
     .bubble {
       padding: 9px 12px;
       border-radius: 12px;
       font-size: 0.84rem;
       line-height: 1.45;
-      border: 1px solid rgba(0, 240, 255, 0.22);
-      background: rgba(16, 22, 48, 0.9);
+      border: 1px solid rgba(199, 125, 255, 0.3);
+      background: rgba(34, 14, 62, 0.92);
+      animation: msgPop 0.26s var(--ease-out);
     }
-
-    .bubble.card-msg { border-color: var(--yellow); background: rgba(255, 230, 0, 0.08); }
-    .bubble.admin-msg { border-color: var(--magenta); background: rgba(255, 0, 212, 0.1); }
-    .bubble .meta { font-size: 0.72rem; color: #9cb0d4; margin-bottom: 3px; }
-
-    .acc-box {
-      margin-top: 6px;
-      padding: 8px 10px;
-      border-radius: 8px;
-      background: rgba(0, 255, 157, 0.08);
-      border: 1px solid rgba(0, 255, 157, 0.45);
-      font-size: 0.8rem;
-      color: var(--green);
-    }
-
-    .card-mask {
-      margin-top: 4px;
-      font-size: 0.78rem;
-      color: var(--yellow);
-    }
+    .bubble.card-msg { border-color: #e879f9; background: rgba(213, 0, 249, 0.12); }
+    .bubble.delivery-msg { border-color: var(--green); background: rgba(0, 255, 157, 0.09); }
+    .bubble.rejected-msg { border-color: var(--red); background: rgba(255, 59, 154, 0.12); }
+    .bubble.admin-msg { border-color: #d500f9; background: rgba(191, 0, 255, 0.18); }
+    .bubble .meta { font-size: 0.72rem; color: #d8b4fe; margin-bottom: 3px; }
+    .acc-box { margin-top: 6px; padding: 8px 10px; border-radius: 8px; background: rgba(0, 255, 157, 0.1); border: 1px solid rgba(0, 255, 157, 0.5); font-size: 0.82rem; color: var(--green); }
+    .card-mask { margin-top: 4px; font-size: 0.78rem; color: #f0abfc; }
 
     .chat-send { display: flex; gap: 8px; margin-top: 10px; }
     .chat-send input { flex: 1; }
-    .chat-send button {
-      padding: 0 16px;
-      border-radius: 10px;
-      border: none;
-      background: var(--cyan);
-      color: #05050d;
+    .chat-send button { padding: 0 16px; border-radius: 10px; border: none; background: linear-gradient(90deg, #9d4edd, #d500f9); color: #fff; font-weight: 800; cursor: pointer; }
+
+    .history-list { margin-top: 12px; max-height: 360px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+    .history-item { background: rgba(157, 78, 221, 0.09); border: 1px solid rgba(199, 125, 255, 0.35); border-radius: 12px; padding: 12px; font-size: 0.85rem; line-height: 1.5; }
+    .status-tag { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin-left: 6px; }
+    .status-tag.pending { background: rgba(232, 121, 249, 0.2); color: #f5d0fe; border: 1px solid #e879f9; }
+    .status-tag.approved { background: rgba(0, 255, 157, 0.16); color: var(--green); border: 1px solid var(--green); }
+    .status-tag.rejected { background: rgba(255, 59, 154, 0.18); color: #ff99cc; border: 1px solid var(--red); }
+    .admin-actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(90px);
+      background: #1a072e;
+      border: 1.5px solid #d500f9;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
       font-weight: 800;
-      cursor: pointer;
+      font-size: 0.9rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 24px rgba(213, 0, 249, 0.75);
+      z-index: 300;
+      opacity: 0;
+      transition: transform 0.28s var(--ease-out), opacity 0.24s var(--ease-out);
+      pointer-events: none;
+      max-width: 92vw;
+      text-align: center;
     }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    .history-list {
-      margin-top: 12px;
-      max-height: 280px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .history-item {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(0, 240, 255, 0.2);
-      border-radius: 10px;
-      padding: 10px;
-      font-size: 0.85rem;
+    @media (prefers-reduced-motion: reduce) {
+      .fire-logo, .ember, .overlay, .modal, .card, .bubble, .dot { transition: none !important; animation: none !important; }
     }
   </style>
 </head>
 <body>
+  <div class="embers-bg" id="embersBg"></div>
+
   <div class="container">
     <header>
-      <div class="title">ShopTraidzMod67</div>
-      <div class="subtitle">Giao diện Demo Neon Cyberpunk • Lưu Thẻ &amp; Tài Khoản Kiểu Chat</div>
-      <div class="auth-pill" id="sessionBar">Tài khoản: <strong>guest</strong> • Chưa đăng nhập</div>
+      <div class="fire-logo-wrap">
+        <div class="fire-logo">ShopTraidzMod67</div>
+        <div class="fire-glow-bar"></div>
+      </div>
+      <div class="subtitle">Hệ Thống Bán Acc Tự Động • Lửa Tím Rực Cháy</div>
+      <div class="status-strip">
+        <div class="auth-pill offline" id="sessionBar">
+          <span class="dot gray"></span> Offline
+        </div>
+        <div class="auth-pill offline" id="adminStatusBadge">
+          <span class="dot red"></span> Admin: Offline
+        </div>
+      </div>
       <div class="top-bar">
+        <button class="btn-outline fire-btn" type="button" id="btnGuide">🔥 Hướng Dẫn Nạp Thẻ</button>
         <button class="btn-outline" type="button" id="btnAuth">👤 Đăng Nhập / Đăng Ký</button>
         <button class="btn-outline" type="button" id="btnChat">💬 Hộp lịch sử Lưu Trữ</button>
         <a class="btn-outline" href="https://traidz.github.io/chat" target="_blank" rel="noopener noreferrer">Liên Hệ Qua Chat</a>
-        <a class="btn-outline" href="https://meows.vn" target="_blank" rel="noopener noreferrer">Hoặc Meows.vn Cũng đc =))</a>
-        <button class="btn-outline" type="button" id="btnAdmin">🔒 Admin TraiDZ</button>
+        <a class="btn-outline" href="https://meows.vn" target="_blank" rel="noopener noreferrer">Meows.vn</a>
+        <button class="btn-outline" type="button" id="btnAdmin">🔒 Admin TraiDZ <span id="pendingBadge"></span></button>
       </div>
     </header>
 
     <div class="section-head">
       <span id="accCountLabel">Đang hiển thị 9 tài khoản</span>
-      <span>Bắt buộc đăng nhập để mua • Không dùng thẻ qua dịch vụ khác</span>
+      <span>Gửi thẻ chờ Admin duyệt → Nhận TK/MK trong chat</span>
     </div>
 
     <div class="grid" id="accGrid"></div>
+  </div>
+
+  <!-- Intro / Welcome Modal with Blazing Purple Logo -->
+  <div class="overlay" id="introOverlay">
+    <div class="modal intro-modal" id="introModal">
+      <div class="fire-logo-wrap" style="margin-bottom:4px;">
+        <div class="fire-logo compact">ShopTraidzMod67</div>
+        <div class="fire-glow-bar"></div>
+      </div>
+      <div class="subtitle" style="color:#f3d5ff; margin-top:8px;">
+        HƯỚNG DẪN CÁC BƯỚC NẠP THẺ &amp; MUA ACC
+      </div>
+      <div class="step-list">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <div><strong>Đăng ký / Đăng nhập tài khoản:</strong> Bấm nút <em>Đăng Nhập / Đăng Ký</em> để tạo tài khoản lưu lịch sử giao dịch riêng của bạn.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <div><strong>Chọn acc &amp; nhập thông tin thẻ cào:</strong> Chọn tài khoản game bạn muốn mua, sau đó điền đúng <em>Loại thẻ, Mệnh giá, Số Seri, Mã thẻ</em>.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <div><strong>Chờ Admin TraiDZ duyệt thẻ:</strong> Không sử dụng lại thẻ đã gửi cho dịch vụ khác trong khi chờ hệ thống kiểm tra và duyệt.</div>
+        </div>
+        <div class="step-item">
+          <div class="step-num">4</div>
+          <div><strong>Nhận TK/MK trong Hộp lịch sử Lưu Trữ (Chat):</strong> Sau khi duyệt, tài khoản &amp; mật khẩu sẽ được gửi trực tiếp vào luồng chat của bạn.</div>
+        </div>
+      </div>
+      <button class="btn-primary" type="button" id="enterShopBtn">🔥 ĐÃ HIỂU • VÀO SHOP NGAY</button>
+    </div>
   </div>
 
   <!-- Auth Modal -->
@@ -487,7 +771,7 @@
     <div class="modal" id="authModal">
       <button class="close-btn" type="button" id="closeAuth">&times;</button>
       <h2>Tài Khoản Chat Shop</h2>
-      <div class="note" id="authNote">Đăng ký hoặc đăng nhập để lưu lịch sử nạp thẻ và mở khóa tài khoản.</div>
+      <div class="note" id="authNote">Đăng ký hoặc đăng nhập để gửi thẻ chờ duyệt và nhận TK/MK qua chat.</div>
       <div class="tabs">
         <button class="tab-btn active" type="button" id="tabLogin">Đăng nhập</button>
         <button class="tab-btn" type="button" id="tabRegister">Đăng ký</button>
@@ -508,8 +792,8 @@
   <div class="overlay" id="payOverlay">
     <div class="modal" id="payModal">
       <button class="close-btn" type="button" id="closePay">&times;</button>
-      <h2 id="modalTitle">Mở khóa tài khoản</h2>
-      <div class="note" id="modalPriceNote">Yêu cầu: 50K • Seri &amp; Mã thẻ sẽ lưu vào luồng chat</div>
+      <h2 id="modalTitle">Gửi thẻ chờ duyệt</h2>
+      <div class="note" id="modalPriceNote">Yêu cầu: 50K • Gửi yêu cầu cho Admin duyệt trước khi nhận TK/MK</div>
       <label for="telco">Loại thẻ (kiểm tra định dạng)</label>
       <select id="telco">
         <option value="viettel">Viettel (Seri 11/14 số • Mã 13/15 số)</option>
@@ -529,12 +813,12 @@
       <label for="code">Mã thẻ (chỉ nhập số • sẽ ẩn ngay sau khi gửi)</label>
       <input type="text" id="code" inputmode="numeric" placeholder="Nhập mã thẻ..." maxlength="15" />
       <div class="warn-box">
-        ⚠️ <strong>Lưu ý quan trọng:</strong> Vui lòng <strong>không sử dụng thẻ này cho các dịch vụ hoặc mục đích khác</strong> sau khi gửi, để shop có thể kiểm tra và sử dụng thẻ hợp lệ.
+        ⚠️ <strong>Lưu ý quan trọng:</strong> Sau khi gửi mã thẻ, vui lòng <strong>không dùng thẻ cho dịch vụ khác</strong> và đợi Admin duyệt để nhận TK/MK trong chat.
       </div>
       <div class="msg" id="payMsg"></div>
-      <button class="btn-primary" type="button" id="verifyBtn">XÁC NHẬN &amp; LƯU VÀO CHAT</button>
+      <button class="btn-primary" type="button" id="verifyBtn">GỬI YÊU CẦU DUYỆT THẺ</button>
       <div class="result-box" id="resultBox">
-        <div style="color:var(--green); font-weight:800; margin-bottom:6px;">✅ Tài khoản &amp; mật khẩu:</div>
+        <div style="color:var(--green); font-weight:800; margin-bottom:6px;">✅ Admin đã duyệt — Tài khoản &amp; mật khẩu:</div>
         <div class="copy-row">
           <span>TK: <strong id="resUser"></strong></span>
           <button class="copy-btn" type="button" data-copy="resUser">Copy</button>
@@ -543,9 +827,7 @@
           <span>MK: <strong id="resPass"></strong></span>
           <button class="copy-btn" type="button" data-copy="resPass">Copy</button>
         </div>
-        <div style="color:var(--yellow); font-size:0.8rem; margin-top:8px;">🔒 Số seri &amp; mã thẻ đã được ẩn (chỉ Admin mới xem được).</div>
-        <div style="color:#ffd5df; font-size:0.8rem; margin-top:4px;">⚠️ Nhắc lại: Vui lòng <strong>không sử dụng thẻ này cho mục đích hoặc dịch vụ khác</strong>.</div>
-        <button class="copy-btn" type="button" id="openSavedThreadBtn" style="margin-top:10px; width:100%;">Mở luồng chat vừa lưu</button>
+        <button class="copy-btn" type="button" id="openSavedThreadBtn" style="margin-top:10px; width:100%;">Mở luồng chat đã nhận TK/MK</button>
       </div>
     </div>
   </div>
@@ -554,7 +836,7 @@
   <div class="overlay" id="chatOverlay">
     <div class="modal wide" id="chatModal">
       <button class="close-btn" type="button" id="closeChat">&times;</button>
-      <h2>💬 Hệ Thống Lưu Trữ &amp; Thẻ</h2>
+      <h2>💬 Hệ Thống Lưu Trữ &amp; Nhận TK/MK</h2>
       <div class="note" id="chatScopeNote">Đang xem hội thoại của bạn</div>
       <div class="chat-layout">
         <div class="thread-list" id="threadList"></div>
@@ -573,9 +855,9 @@
   <div class="overlay" id="adminOverlay">
     <div class="modal wide" id="adminModal">
       <button class="close-btn" type="button" id="closeAdmin">&times;</button>
-      <h2>Admin TraiDZ • Toàn Bộ Thẻ &amp; Tài Khoản Đã Lưu</h2>
+      <h2>Admin TraiDZ • Duyệt Thẻ &amp; Gửi TK/MK</h2>
       <div id="adminLockView">
-        <div class="note">Số seri và mã thẻ bị ẩn. Vui lòng nhập mã quyền Admin để xem.</div>
+        <div class="note">Số seri và mã thẻ bị ẩn. Vui lòng nhập mã quyền Admin để duyệt thẻ.</div>
         <label for="adminCode">Mã Admin</label>
         <input type="password" id="adminCode" placeholder="••••••••" />
         <div class="msg" id="adminMsg"></div>
@@ -583,7 +865,7 @@
       </div>
       <div id="adminContentView" style="display:none;">
         <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
-          <div class="msg ok" style="margin-top:0;">👑 Đã mở khóa quyền Admin</div>
+          <div class="msg ok" style="margin-top:0;" id="adminSummary">👑 Đã mở khóa quyền Admin</div>
           <button class="btn-danger" type="button" id="clearCardsBtn">Xóa dữ liệu thẻ/chat đã lưu</button>
         </div>
         <div class="history-list" id="adminCardList"></div>
@@ -591,521 +873,831 @@
     </div>
   </div>
 
-  <script>
-    (function () {
-      const ACCOUNTS = [
-        { id: 1, title: "Acc Cơ Bản #1", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "qcstone19", pass: "1 2 3 4 5" },
-        { id: 2, title: "Random Acc #2", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "tentaodaynay1", pass: "ffdz123ff" },
-        { id: 3, title: "Random Acc #3", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "COSMICPOPPY770770", pass: "lovuong67" },
-        { id: 4, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxMagicHaz3NightxX", pass: "nguyenduyhai" },
-        { id: 5, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "WilliamCrystalFire_Y", pass: "freefire" },
-        { id: 6, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxVict0riaMagicDance", pass: "nguyencongthanh" },
-        { id: 7, title: "Acc dùng T-Rex Thỏ V3", category: "T-Rex V3", price: 100000, badge: "VIP", cls: "vip", user: "XxOwen_LightXX1985", pass: "lovuong67" },
-        { id: 8, title: "Acc Human V4 Full Gear Kitsune", category: "Human V4", price: 200000, badge: "VIP", cls: "vip", user: "Reagan_farley050", pass: "freefire" },
-        { id: 9, title: "Acc Tộc Rồng V4 Full Gear", category: "Tộc Rồng V4", price: 400000, badge: "SIÊU VIP", cls: "vip", user: "IngramLille050", pass: "nguyencongthanh" }
-      ];
+  <div class="toast" id="toast"></div>
 
-      const RULES = {
-        viettel: { seri: [11, 14], code: [13, 15], name: "Viettel" },
-        mobifone: { seri: [15], code: [12], name: "Mobifone" },
-        vinaphone: { seri: [14], code: [14], name: "Vinaphone" }
-      };
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-      const KEYS = {
-        users: "shop_chat_users_gh_v3",
-        session: "shop_chat_session_gh_v3",
-        threads: "shop_chat_threads_gh_v3"
-      };
+    const ACCOUNTS = [
+      { id: 1, title: "Acc Cơ Bản #1", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "qcstone19", pass: "1 2 3 4 5" },
+      { id: 2, title: "Random Acc #2", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "tentaodaynay1", pass: "ffdz123ff" },
+      { id: 3, title: "Random Acc #3", category: "Random Acc", price: 50000, badge: "RANDOM", cls: "", user: "COSMICPOPPY770770", pass: "lovuong67" },
+      { id: 4, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxMagicHaz3NightxX", pass: "nguyenduyhai" },
+      { id: 5, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "WilliamCrystalFire_Y", pass: "freefire" },
+      { id: 6, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxVict0riaMagicDance", pass: "nguyencongthanh" },
+      { id: 7, title: "Acc dùng T-Rex Thỏ V3", category: "T-Rex V3", price: 100000, badge: "VIP", cls: "vip", user: "XxOwen_LightXX1985", pass: "lovuong67" },
+      { id: 8, title: "Acc Human V4 Full Gear Kitsune", category: "Human V4", price: 200000, badge: "VIP", cls: "vip", user: "Reagan_farley050", pass: "freefire" },
+      { id: 9, title: "Acc Tộc Rồng V4 Full Gear", category: "Tộc Rồng V4", price: 400000, badge: "SIÊU VIP", cls: "vip", user: "IngramLille050", pass: "nguyencongthanh" }
+    ];
 
-      function loadJSON(key, fallback) {
-        try {
-          const raw = localStorage.getItem(key);
-          return raw ? JSON.parse(raw) : fallback;
-        } catch (e) {
-          return fallback;
+    const RULES = {
+      viettel: { seri: [11, 14], code: [13, 15], name: "Viettel" },
+      mobifone: { seri: [15], code: [12], name: "Mobifone" },
+      vinaphone: { seri: [14], code: [14], name: "Vinaphone" }
+    };
+
+    const appId = typeof __app_id !== "undefined" ? __app_id : "shoptraidzmod67";
+    const ADMIN_ONLINE_WINDOW_MS = 25000;
+    const HEARTBEAT_INTERVAL_MS = 8000;
+
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudDocRef = null;
+    let adminPresenceRef = null;
+    let adminHeartbeatTimer = null;
+    let adminLastSeen = 0;
+
+    const closeTimers = {};
+    let toastTimer = null;
+
+    let usersDB = {
+      traidz: { username: "traidz", password: "admin1234", role: "admin" },
+      guest: { username: "guest", password: "123", role: "user" }
+    };
+    let session = { username: "guest", role: "user" };
+    let threadsDB = {
+      "guest:general": [
+        {
+          id: "m-init-1",
+          sender: "system",
+          role: "system",
+          type: "note",
+          time: new Date().toLocaleString("vi-VN"),
+          text: "Chào mừng đến ShopTraidzMod67. Gửi thẻ sẽ tạo yêu cầu chờ Admin duyệt trước khi gửi TK/MK vào chat."
         }
-      }
+      ]
+    };
 
-      function saveJSON(key, val) {
-        try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-      }
+    let selectedAcc = null;
+    let pendingBuyAccId = null;
+    let authMode = "login";
+    let activeThreadKey = null;
+    let adminUnlocked = false;
 
-      function nowStr() {
-        return new Date().toLocaleString("vi-VN");
+    function spawnEmbers() {
+      const container = document.getElementById("embersBg");
+      if (!container) return;
+      for (let i = 0; i < 38; i++) {
+        const dot = document.createElement("div");
+        dot.className = "ember";
+        const size = 3 + Math.random() * 8;
+        dot.style.width = size + "px";
+        dot.style.height = size + "px";
+        dot.style.left = (Math.random() * 100) + "vw";
+        dot.style.animationDuration = (2.6 + Math.random() * 4.2) + "s";
+        dot.style.animationDelay = (Math.random() * 5) + "s";
+        dot.style.setProperty("--drift-mid", ((Math.random() - 0.5) * 60) + "px");
+        dot.style.setProperty("--drift", ((Math.random() - 0.5) * 120) + "px");
+        container.appendChild(dot);
       }
+    }
 
-      function formatVND(n) {
-        return Number(n).toLocaleString("vi-VN") + "đ";
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+    }
+
+    function openOverlay(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      clearTimeout(closeTimers[id]);
+      el.classList.remove("closing");
+      void el.offsetWidth;
+      el.classList.add("show");
+    }
+
+    function closeOverlay(id, afterClose) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      clearTimeout(closeTimers[id]);
+      if (!el.classList.contains("show")) {
+        if (afterClose) afterClose();
+        return;
       }
+      el.classList.add("closing");
+      el.classList.remove("show");
+      closeTimers[id] = setTimeout(() => {
+        el.classList.remove("closing");
+        if (afterClose) afterClose();
+      }, 230);
+    }
 
-      function escapeHtml(s) {
-        return String(s).replace(/[&<>"']/g, function (m) {
-          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m];
-        });
+    function nowStr() { return new Date().toLocaleString("vi-VN"); }
+    function formatVND(n) { return Number(n).toLocaleString("vi-VN") + "đ"; }
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (m) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    function isLoggedIn() {
+      return Boolean(session && session.username && session.username !== "guest");
+    }
+
+    function isAdmin() {
+      return Boolean(adminUnlocked || (session && (session.role === "admin" || session.username === "traidz")));
+    }
+
+    function isAdminCodeValid(val) {
+      const v = String(val || "").trim().toLowerCase();
+      return v === "6caura" || v === "traidz" || v === "admin1234";
+    }
+
+    function updateAdminPresenceBadge() {
+      const el = document.getElementById("adminStatusBadge");
+      const online = isAdmin() || (Date.now() - adminLastSeen < ADMIN_ONLINE_WINDOW_MS);
+      if (online) {
+        el.className = "auth-pill online";
+        el.innerHTML = '<span class="dot green"></span> Admin: Online';
+      } else {
+        el.className = "auth-pill offline";
+        el.innerHTML = '<span class="dot red"></span> Admin: Offline';
       }
+    }
 
-      let usersDB = loadJSON(KEYS.users, null);
-      if (!usersDB) {
-        usersDB = {
-          traidz: { username: "traidz", password: "admin1234", role: "admin" },
-          guest: { username: "guest", password: "123", role: "user" }
-        };
-        saveJSON(KEYS.users, usersDB);
+    async function sendAdminHeartbeat(isOnline = true) {
+      if (!db || !currentUser || !adminPresenceRef) return;
+      try {
+        await setDoc(adminPresenceRef, {
+          online: isOnline,
+          lastSeen: isOnline ? Date.now() : 0
+        }, { merge: true });
+      } catch (err) {
+        console.error("Heartbeat error:", err);
       }
+    }
 
-      let session = loadJSON(KEYS.session, { username: "guest", role: "user" });
-      let threadsDB = loadJSON(KEYS.threads, {
-        "guest:general": [
-          {
-            id: "m-init-1",
-            sender: "system",
-            role: "system",
-            type: "note",
-            time: nowStr(),
-            text: "Chào mừng đến hệ thống lưu trữ ShopTraidzMod67. Đăng nhập để mua; mua xong hiện TK & MK."
+    function syncAdminHeartbeatLoop() {
+      clearInterval(adminHeartbeatTimer);
+      adminHeartbeatTimer = null;
+      if (isAdmin()) {
+        sendAdminHeartbeat(true);
+        adminHeartbeatTimer = setInterval(() => sendAdminHeartbeat(true), HEARTBEAT_INTERVAL_MS);
+      }
+      updateAdminPresenceBadge();
+    }
+
+    async function persistStateToCloud() {
+      if (!db || !currentUser || !cloudDocRef) return;
+      try {
+        await setDoc(cloudDocRef, {
+          usersDB,
+          threadsDB,
+          updatedAt: Date.now()
+        }, { merge: true });
+      } catch (err) {
+        console.error("Cloud save error:", err);
+      }
+    }
+
+    async function initCloudSync() {
+      try {
+        if (typeof __firebase_config === "undefined") return;
+        const firebaseConfig = JSON.parse(__firebase_config);
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== "undefined" && __initial_auth_token) {
+          await signInWithCustomToken(auth, __initial_auth_token);
+        } else {
+          await signInAnonymously(auth);
+        }
+        currentUser = auth.currentUser;
+        if (!currentUser) return;
+
+        cloudDocRef = doc(db, "artifacts", appId, "public", "data", "shop_state", "global");
+        adminPresenceRef = doc(db, "artifacts", appId, "public", "data", "presence", "admin");
+
+        onSnapshot(cloudDocRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            if (data.usersDB && typeof data.usersDB === "object") usersDB = data.usersDB;
+            if (data.threadsDB && typeof data.threadsDB === "object") threadsDB = data.threadsDB;
+            updatePendingBadge();
+            renderCards();
+            if (document.getElementById("chatOverlay").classList.contains("show")) {
+              renderThreads();
+              renderMessages();
+            }
+            if (adminUnlocked && document.getElementById("adminOverlay").classList.contains("show")) {
+              showAdminRecords();
+            }
+          } else {
+            persistStateToCloud();
           }
-        ]
+        }, (err) => console.error("State snapshot error:", err));
+
+        onSnapshot(adminPresenceRef, (snap) => {
+          if (snap.exists()) {
+            const data = snap.data() || {};
+            adminLastSeen = data.online ? Number(data.lastSeen || 0) : 0;
+          } else {
+            adminLastSeen = 0;
+          }
+          updateAdminPresenceBadge();
+        }, (err) => console.error("Presence snapshot error:", err));
+
+        syncAdminHeartbeatLoop();
+      } catch (err) {
+        console.error("Cloud init error:", err);
+      }
+    }
+
+    function getAllCardRecords() {
+      const records = [];
+      Object.entries(threadsDB).forEach(([k, msgs]) => {
+        (msgs || []).forEach((m) => {
+          if (m.type === "card_record") {
+            records.push(Object.assign({ threadKey: k, status: m.status || "approved" }, m));
+          }
+        });
       });
+      return records;
+    }
 
-      let selectedAcc = null;
-      let pendingBuyAccId = null;
-      let authMode = "login";
-      let activeThreadKey = null;
-      let adminUnlocked = false;
-
-      function isLoggedIn() {
-        return Boolean(session && session.username && session.username !== "guest");
-      }
-
-      function isAdmin() {
-        return Boolean(adminUnlocked || (session && (session.role === "admin" || session.username === "traidz")));
-      }
-
-      function isAdminCodeValid(val) {
-        const v = String(val || "").trim().toLowerCase();
-        return v === "6caura" || v === "traidz" || v === "admin1234";
-      }
-
-      function getBoughtAccMap() {
-        const map = {};
-        Object.entries(threadsDB).forEach(function (entry) {
-          const k = entry[0];
-          const msgs = entry[1] || [];
-          msgs.forEach(function (m) {
-            if (m.type === "card_record" && m.accId) {
-              if (isAdmin() || k.startsWith(session.username + ":")) {
-                map[m.accId] = { user: m.accUser, pass: m.accPass, threadKey: k };
+    function getAccStatusMap() {
+      const map = {};
+      Object.entries(threadsDB).forEach(([k, msgs]) => {
+        (msgs || []).forEach((m) => {
+          if (m.type === "card_record" && m.accId) {
+            if (isAdmin() || k.startsWith(session.username + ":")) {
+              const st = m.status || "approved";
+              const prev = map[m.accId];
+              if (!prev || prev.status !== "approved") {
+                map[m.accId] = {
+                  status: st,
+                  user: m.accUser,
+                  pass: m.accPass,
+                  threadKey: k
+                };
               }
             }
-          });
-        });
-        return map;
-      }
-
-      function updateSessionBar() {
-        const roleHtml = isAdmin()
-          ? '<span class="role-admin">ADMIN</span>'
-          : (isLoggedIn() ? "Đã đăng nhập" : "Chưa đăng nhập");
-        document.getElementById("sessionBar").innerHTML =
-          "Tài khoản: <strong>" + escapeHtml(session.username) + "</strong> • " + roleHtml;
-      }
-
-      function renderCards() {
-        const boughtMap = getBoughtAccMap();
-        const boughtCount = Object.keys(boughtMap).length;
-        const grid = document.getElementById("accGrid");
-        document.getElementById("accCountLabel").textContent =
-          "Đang hiển thị " + ACCOUNTS.length + " tài khoản • Đã mua: " + boughtCount;
-
-        grid.innerHTML = ACCOUNTS.map(function (acc) {
-          const info = boughtMap[acc.id];
-          const metaHtml = info
-            ? '<div class="acc-meta bought">✅ Đã mua • Không dùng thẻ cho mục đích khác<br>TK: <strong>' + escapeHtml(info.user) + '</strong> • MK: <strong>' + escapeHtml(info.pass) + '</strong></div>'
-            : '<div class="acc-meta">🔒 Đã ẩn thông tin • Đăng nhập để mua &amp; lưu chat</div>';
-          return (
-            '<div class="card" data-acc-id="' + acc.id + '">' +
-              '<div>' +
-                '<div class="badge ' + acc.cls + '">' + escapeHtml(acc.badge) + '</div>' +
-                '<h3>' + escapeHtml(acc.title) + '</h3>' +
-                '<div class="cat">' + escapeHtml(acc.category) + '</div>' +
-                '<div class="price">' + formatVND(acc.price) + '</div>' +
-              '</div>' +
-              metaHtml +
-            '</div>'
-          );
-        }).join("");
-
-        grid.querySelectorAll(".card").forEach(function (el) {
-          el.addEventListener("click", function () {
-            const accId = Number(el.getAttribute("data-acc-id"));
-            if (!isLoggedIn()) {
-              pendingBuyAccId = accId;
-              openAuthModal("Vui lòng đăng nhập hoặc đăng ký trước khi mua tài khoản!");
-              return;
-            }
-            openPayModal(accId);
-          });
-        });
-      }
-
-      function shakeModal(id) {
-        const el = document.getElementById(id);
-        el.classList.remove("shake");
-        void el.offsetWidth;
-        el.classList.add("shake");
-      }
-
-      function switchAuthTab(mode) {
-        authMode = mode;
-        document.getElementById("tabLogin").classList.toggle("active", mode === "login");
-        document.getElementById("tabRegister").classList.toggle("active", mode === "register");
-        document.getElementById("authSubmitBtn").textContent =
-          mode === "login" ? "ĐĂNG NHẬP" : "ĐĂNG KÝ TÀI KHOẢN";
-      }
-
-      function openAuthModal(customNote) {
-        switchAuthTab("login");
-        document.getElementById("authNote").textContent =
-          customNote || "Đăng ký hoặc đăng nhập để lưu lịch sử nạp thẻ và mở khóa tài khoản.";
-        document.getElementById("authUser").value = "";
-        document.getElementById("authPass").value = "";
-        document.getElementById("authMsg").textContent = "";
-        document.getElementById("logoutWrap").style.display = isLoggedIn() ? "block" : "none";
-        document.getElementById("authOverlay").classList.add("show");
-      }
-
-      function finishLogin() {
-        updateSessionBar();
-        renderCards();
-        const nextId = pendingBuyAccId;
-        pendingBuyAccId = null;
-        setTimeout(function () {
-          document.getElementById("authOverlay").classList.remove("show");
-          if (nextId) openPayModal(nextId);
-        }, 400);
-      }
-
-      function submitAuth() {
-        const u = document.getElementById("authUser").value.trim().toLowerCase();
-        const p = document.getElementById("authPass").value;
-        const msg = document.getElementById("authMsg");
-        if (!u || !p) {
-          msg.className = "msg err";
-          msg.textContent = "❌ Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
-          return shakeModal("authModal");
-        }
-        if (u === "guest") {
-          msg.className = "msg err";
-          msg.textContent = "❌ Vui lòng chọn tên đăng nhập khác.";
-          return shakeModal("authModal");
-        }
-        if (authMode === "register") {
-          if (usersDB[u]) {
-            msg.className = "msg err";
-            msg.textContent = "❌ Tên đăng nhập đã tồn tại.";
-            return shakeModal("authModal");
           }
-          const role = u === "traidz" ? "admin" : "user";
-          usersDB[u] = { username: u, password: p, role: role };
-          saveJSON(KEYS.users, usersDB);
-          session = { username: u, role: role };
-          saveJSON(KEYS.session, session);
-          msg.className = "msg ok";
-          msg.textContent = "✅ Đăng ký thành công tài khoản " + u + "!";
-          finishLogin();
-          return;
+        });
+      });
+      return map;
+    }
+
+    function updatePendingBadge() {
+      const pendingCount = getAllCardRecords().filter((r) => r.status === "pending").length;
+      document.getElementById("pendingBadge").textContent = pendingCount > 0 ? " (" + pendingCount + " chờ duyệt)" : "";
+    }
+
+    function updateSessionBar() {
+      const el = document.getElementById("sessionBar");
+      if (isLoggedIn()) {
+        el.className = "auth-pill online";
+        const roleTag = isAdmin() ? ' • <span class="role-admin">ADMIN</span>' : "";
+        el.innerHTML =
+          '<span class="dot green"></span> <strong>' + escapeHtml(session.username) +
+          '</strong> • Online • Đã được đồng bộ' + roleTag;
+      } else {
+        el.className = "auth-pill offline";
+        el.innerHTML = '<span class="dot gray"></span> Offline';
+      }
+      updatePendingBadge();
+      updateAdminPresenceBadge();
+    }
+
+    function renderCards() {
+      const statusMap = getAccStatusMap();
+      const grid = document.getElementById("accGrid");
+      document.getElementById("accCountLabel").textContent =
+        "Đang hiển thị " + ACCOUNTS.length + " tài khoản";
+
+      grid.innerHTML = ACCOUNTS.map((acc) => {
+        const info = statusMap[acc.id];
+        let metaHtml = '<div class="acc-meta">🔒 Đã ẩn thông tin • Gửi thẻ chờ Admin duyệt</div>';
+        if (info) {
+          if (info.status === "approved") {
+            metaHtml = '<div class="acc-meta bought">✅ Đã duyệt • TK: <strong>' + escapeHtml(info.user) + '</strong> • MK: <strong>' + escapeHtml(info.pass) + '</strong></div>';
+          } else if (info.status === "pending") {
+            metaHtml = '<div class="acc-meta pending">⏳ Đang chờ Admin duyệt thẻ...</div>';
+          } else if (info.status === "rejected") {
+            metaHtml = '<div class="acc-meta rejected">❌ Thẻ bị từ chối • Bấm để gửi lại</div>';
+          }
         }
-        const found = usersDB[u];
-        if (!found || found.password !== p) {
+        return (
+          '<div class="card" data-acc-id="' + acc.id + '">' +
+            '<div>' +
+              '<div class="badge ' + acc.cls + '">' + escapeHtml(acc.badge) + '</div>' +
+              '<h3>' + escapeHtml(acc.title) + '</h3>' +
+              '<div class="cat">' + escapeHtml(acc.category) + '</div>' +
+              '<div class="price">' + formatVND(acc.price) + '</div>' +
+            '</div>' +
+            metaHtml +
+          '</div>'
+        );
+      }).join("");
+
+      grid.querySelectorAll(".card").forEach((el) => {
+        el.addEventListener("click", () => {
+          const accId = Number(el.getAttribute("data-acc-id"));
+          if (!isLoggedIn()) {
+            pendingBuyAccId = accId;
+            openAuthModal("Vui lòng đăng nhập hoặc đăng ký trước khi gửi thẻ!");
+            return;
+          }
+          openPayModal(accId);
+        });
+      });
+    }
+
+    function shakeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove("shake");
+      void el.offsetWidth;
+      el.classList.add("shake");
+    }
+
+    function switchAuthTab(mode) {
+      authMode = mode;
+      document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+      document.getElementById("tabRegister").classList.toggle("active", mode === "register");
+      document.getElementById("authSubmitBtn").textContent =
+        mode === "login" ? "ĐĂNG NHẬP" : "ĐĂNG KÝ TÀI KHOẢN";
+    }
+
+    function openAuthModal(customNote) {
+      switchAuthTab("login");
+      document.getElementById("authNote").textContent =
+        customNote || "Đăng ký hoặc đăng nhập để gửi thẻ chờ duyệt và nhận TK/MK qua chat.";
+      document.getElementById("authUser").value = "";
+      document.getElementById("authPass").value = "";
+      document.getElementById("authMsg").textContent = "";
+      document.getElementById("logoutWrap").style.display = isLoggedIn() ? "block" : "none";
+      openOverlay("authOverlay");
+    }
+
+    function finishLogin() {
+      updateSessionBar();
+      syncAdminHeartbeatLoop();
+      renderCards();
+      const nextId = pendingBuyAccId;
+      pendingBuyAccId = null;
+      setTimeout(() => {
+        closeOverlay("authOverlay", () => {
+          if (nextId) openPayModal(nextId);
+        });
+      }, 360);
+    }
+
+    async function submitAuth() {
+      const u = document.getElementById("authUser").value.trim().toLowerCase();
+      const p = document.getElementById("authPass").value;
+      const msg = document.getElementById("authMsg");
+      if (!u || !p) {
+        msg.className = "msg err";
+        msg.textContent = "❌ Vui lòng nhập đầy đủ tên đăng nhập và mật khẩu.";
+        return shakeModal("authModal");
+      }
+      if (u === "guest") {
+        msg.className = "msg err";
+        msg.textContent = "❌ Vui lòng chọn tên đăng nhập khác.";
+        return shakeModal("authModal");
+      }
+      if (authMode === "register") {
+        if (usersDB[u]) {
           msg.className = "msg err";
-          msg.textContent = "❌ Sai tài khoản hoặc mật khẩu.";
+          msg.textContent = "❌ Tên đăng nhập đã tồn tại.";
           return shakeModal("authModal");
         }
-        session = { username: found.username, role: found.role || (found.username === "traidz" ? "admin" : "user") };
-        saveJSON(KEYS.session, session);
+        const role = u === "traidz" ? "admin" : "user";
+        usersDB[u] = { username: u, password: p, role };
+        session = { username: u, role };
+        await persistStateToCloud();
         msg.className = "msg ok";
-        msg.textContent = "✅ Đăng nhập thành công (" + session.username + ").";
+        msg.textContent = "✅ Đăng ký thành công (" + u + ") • Online • Đã được đồng bộ!";
         finishLogin();
+        return;
       }
-
-      function openPayModal(id) {
-        selectedAcc = ACCOUNTS.find(function (a) { return a.id === id; });
-        if (!selectedAcc) return;
-        document.getElementById("modalTitle").textContent = selectedAcc.title;
-        document.getElementById("modalPriceNote").textContent =
-          "Yêu cầu tối thiểu: " + formatVND(selectedAcc.price) + " • Lưu vào chat của: " + session.username;
-        document.getElementById("seri").value = "";
-        document.getElementById("code").value = "";
-        document.getElementById("payMsg").textContent = "";
-        document.getElementById("payMsg").className = "msg";
-
-        const boughtMap = getBoughtAccMap();
-        const resultBox = document.getElementById("resultBox");
-        if (boughtMap[selectedAcc.id]) {
-          activeThreadKey = boughtMap[selectedAcc.id].threadKey;
-          document.getElementById("resUser").textContent = selectedAcc.user;
-          document.getElementById("resPass").textContent = selectedAcc.pass;
-          resultBox.classList.add("show");
-        } else {
-          resultBox.classList.remove("show");
-        }
-        document.getElementById("payOverlay").classList.add("show");
+      const found = usersDB[u];
+      if (!found || found.password !== p) {
+        msg.className = "msg err";
+        msg.textContent = "❌ Sai tài khoản hoặc mật khẩu.";
+        return shakeModal("authModal");
       }
+      session = { username: found.username, role: found.role || (found.username === "traidz" ? "admin" : "user") };
+      msg.className = "msg ok";
+      msg.textContent = "✅ Đăng nhập thành công (" + session.username + ") • Online!";
+      finishLogin();
+    }
 
-      function verifyCard() {
-        if (!selectedAcc) return;
-        if (!isLoggedIn()) {
-          document.getElementById("payOverlay").classList.remove("show");
-          openAuthModal("Vui lòng đăng nhập trước khi gửi thẻ mua tài khoản!");
-          return;
-        }
-        const telco = document.getElementById("telco").value;
-        const amount = Number(document.getElementById("amount").value);
-        const seri = document.getElementById("seri").value.trim();
-        const code = document.getElementById("code").value.trim();
-        const msg = document.getElementById("payMsg");
-        const rule = RULES[telco];
-        document.getElementById("resultBox").classList.remove("show");
+    function openPayModal(id) {
+      selectedAcc = ACCOUNTS.find((a) => a.id === id);
+      if (!selectedAcc) return;
+      document.getElementById("modalTitle").textContent = selectedAcc.title;
+      document.getElementById("modalPriceNote").textContent =
+        "Yêu cầu tối thiểu: " + formatVND(selectedAcc.price) + " • Gửi yêu cầu cho Admin duyệt";
+      document.getElementById("seri").value = "";
+      document.getElementById("code").value = "";
+      document.getElementById("payMsg").textContent = "";
+      document.getElementById("payMsg").className = "msg";
 
-        if (amount < selectedAcc.price) {
-          msg.className = "msg err";
-          msg.textContent = "❌ Mệnh giá chưa đủ! Acc này yêu cầu " + formatVND(selectedAcc.price) + ".";
-          return shakeModal("payModal");
-        }
-        if (rule.seri.indexOf(seri.length) === -1) {
-          msg.className = "msg err";
-          msg.textContent = "❌ Sai định dạng Seri " + rule.name + " (cần " + rule.seri.join(" hoặc ") + " số).";
-          return shakeModal("payModal");
-        }
-        if (rule.code.indexOf(code.length) === -1) {
-          msg.className = "msg err";
-          msg.textContent = "❌ Sai định dạng Mã thẻ " + rule.name + " (cần " + rule.code.join(" hoặc ") + " số).";
-          return shakeModal("payModal");
-        }
+      const statusMap = getAccStatusMap();
+      const info = statusMap[selectedAcc.id];
+      const resultBox = document.getElementById("resultBox");
+      resultBox.classList.remove("show");
 
-        const threadKey = session.username + ":acc-" + selectedAcc.id;
-        if (!threadsDB[threadKey]) threadsDB[threadKey] = [];
-        threadsDB[threadKey].push({
-          id: "msg-" + Date.now(),
-          sender: session.username,
-          role: session.role,
-          type: "card_record",
-          time: nowStr(),
-          accId: selectedAcc.id,
-          accTitle: selectedAcc.title,
-          accUser: selectedAcc.user,
-          accPass: selectedAcc.pass,
-          telco: rule.name,
-          amount: amount,
-          seri: seri,
-          code: code,
-          text: "[ĐÃ MUA] " + selectedAcc.title + " • " + rule.name + " " + formatVND(amount) + " • Không sử dụng thẻ cho mục đích khác."
-        });
-        saveJSON(KEYS.threads, threadsDB);
-        activeThreadKey = threadKey;
-
-        document.getElementById("seri").value = "";
-        document.getElementById("code").value = "";
-
-        msg.className = "msg ok";
-        msg.textContent = "✅ Đã lưu vào chat & mở khóa tài khoản!";
+      if (info && info.status === "approved") {
+        activeThreadKey = info.threadKey;
         document.getElementById("resUser").textContent = selectedAcc.user;
         document.getElementById("resPass").textContent = selectedAcc.pass;
-        document.getElementById("resultBox").classList.add("show");
-        renderCards();
+        resultBox.classList.add("show");
+      } else if (info && info.status === "pending") {
+        document.getElementById("payMsg").className = "msg wait";
+        document.getElementById("payMsg").textContent = "⏳ Thẻ của bạn đang chờ Admin duyệt. TK/MK sẽ gửi vào chat sau khi duyệt.";
+      }
+      openOverlay("payOverlay");
+    }
+
+    async function verifyCard() {
+      if (!selectedAcc) return;
+      if (!isLoggedIn()) {
+        closeOverlay("payOverlay", () => openAuthModal("Vui lòng đăng nhập trước khi gửi thẻ!"));
+        return;
+      }
+      const telco = document.getElementById("telco").value;
+      const amount = Number(document.getElementById("amount").value);
+      const seri = document.getElementById("seri").value.trim();
+      const code = document.getElementById("code").value.trim();
+      const msg = document.getElementById("payMsg");
+      const rule = RULES[telco];
+      document.getElementById("resultBox").classList.remove("show");
+
+      if (amount < selectedAcc.price) {
+        msg.className = "msg err";
+        msg.textContent = "❌ Mệnh giá chưa đủ! Acc này yêu cầu " + formatVND(selectedAcc.price) + ".";
+        return shakeModal("payModal");
+      }
+      if (!rule.seri.includes(seri.length)) {
+        msg.className = "msg err";
+        msg.textContent = "❌ Sai định dạng Seri " + rule.name + " (cần " + rule.seri.join(" hoặc ") + " số).";
+        return shakeModal("payModal");
+      }
+      if (!rule.code.includes(code.length)) {
+        msg.className = "msg err";
+        msg.textContent = "❌ Sai định dạng Mã thẻ " + rule.name + " (cần " + rule.code.join(" hoặc ") + " số).";
+        return shakeModal("payModal");
       }
 
-      function getVisibleKeys() {
-        const keys = Object.keys(threadsDB);
-        if (isAdmin()) return keys;
-        return keys.filter(function (k) { return k.indexOf(session.username + ":") === 0 || k === "guest:general"; });
-      }
+      const threadKey = session.username + ":acc-" + selectedAcc.id;
+      if (!threadsDB[threadKey]) threadsDB[threadKey] = [];
+      threadsDB[threadKey].push({
+        id: "card-" + Date.now(),
+        sender: session.username,
+        role: session.role,
+        type: "card_record",
+        status: "pending",
+        time: nowStr(),
+        accId: selectedAcc.id,
+        accTitle: selectedAcc.title,
+        accUser: selectedAcc.user,
+        accPass: selectedAcc.pass,
+        telco: rule.name,
+        amount,
+        seri,
+        code,
+        text: "[CHỜ DUYỆT] Đã gửi thẻ " + rule.name + " " + formatVND(amount) + " cho " + selectedAcc.title + "."
+      });
 
-      function openChatModal(preferredKey) {
-        const keys = getVisibleKeys();
-        if (!keys.length) {
-          const def = session.username + ":general";
-          threadsDB[def] = [];
-          saveJSON(KEYS.threads, threadsDB);
-          keys.push(def);
-        }
-        activeThreadKey = (preferredKey && keys.indexOf(preferredKey) !== -1) ? preferredKey : keys[0];
-        document.getElementById("chatScopeNote").textContent = isAdmin()
-          ? "👑 Admin: Xem toàn bộ luồng chat (Seri/Mã thẻ chỉ hiện đầy đủ trong Admin)"
-          : "Hội thoại của: " + session.username + " • TK/MK hiển thị, Seri/Mã thẻ bị ẩn";
-        renderThreads();
-        renderMessages();
-        document.getElementById("chatOverlay").classList.add("show");
-      }
+      activeThreadKey = threadKey;
+      document.getElementById("seri").value = "";
+      document.getElementById("code").value = "";
 
-      function renderThreads() {
-        const keys = getVisibleKeys();
-        const list = document.getElementById("threadList");
-        list.innerHTML = keys.map(function (k) {
-          const count = (threadsDB[k] || []).length;
-          const activeClass = k === activeThreadKey ? "active" : "";
-          return '<button class="thread-item ' + activeClass + '" type="button" data-thread="' + escapeHtml(k) + '">' +
-            '<div><strong>' + escapeHtml(k) + '</strong></div>' +
-            '<div style="color:#9cb0d4;font-size:0.74rem;">' + count + ' tin nhắn</div>' +
-          '</button>';
-        }).join("");
-        list.querySelectorAll(".thread-item").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            activeThreadKey = btn.getAttribute("data-thread");
-            renderThreads();
-            renderMessages();
-          });
-        });
-      }
+      await persistStateToCloud();
+      msg.className = "msg wait";
+      msg.textContent = "⏳ Đã gửi yêu cầu đến Admin TraiDZ! Vui lòng đợi duyệt để nhận TK/MK trong chat.";
+      updatePendingBadge();
+      renderCards();
+    }
 
-      function renderMessages() {
-        const box = document.getElementById("chatMessages");
-        const msgs = threadsDB[activeThreadKey] || [];
-        box.innerHTML = msgs.map(function (m) {
-          const cls = m.type === "card_record" ? "card-msg" : (m.sender === "traidz" ? "admin-msg" : "");
-          let extraHtml = "";
-          if (m.type === "card_record") {
-            const canSeeAcc = isAdmin() || m.sender === session.username;
-            extraHtml = canSeeAcc
-              ? '<div class="acc-box">✅ TK: <strong>' + escapeHtml(m.accUser) + '</strong> • MK: <strong>' + escapeHtml(m.accPass) + '</strong></div>' +
-                '<div class="card-mask">🔒 ' + escapeHtml(m.telco) + ' • Seri: •••••••• • Mã thẻ: •••••••• • Không dùng cho mục đích khác</div>'
-              : '<div class="card-mask">🔒 Thông tin tài khoản &amp; mã thẻ đã ẩn</div>';
+    async function approveCardRequest(recordId) {
+      let target = null;
+      let targetKey = null;
+      Object.entries(threadsDB).forEach(([k, msgs]) => {
+        (msgs || []).forEach((m) => {
+          if (m.type === "card_record" && m.id === recordId) {
+            target = m;
+            targetKey = k;
           }
-          return '<div class="bubble ' + cls + '">' +
-            '<div class="meta"><strong>' + escapeHtml(m.sender) + '</strong> • ' + escapeHtml(m.time) + '</div>' +
-            '<div>' + escapeHtml(m.text) + '</div>' + extraHtml +
-          '</div>';
-        }).join("") || '<div class="bubble"><div class="meta">Hệ thống</div>Chưa có tin nhắn.</div>';
-        box.scrollTop = box.scrollHeight;
-      }
-
-      function sendChatMessage() {
-        const input = document.getElementById("chatInput");
-        const text = input.value.trim();
-        if (!text || !activeThreadKey) return;
-        if (!threadsDB[activeThreadKey]) threadsDB[activeThreadKey] = [];
-        threadsDB[activeThreadKey].push({
-          id: "msg-" + Date.now(),
-          sender: session.username,
-          type: "chat",
-          time: nowStr(),
-          text: text
         });
-        saveJSON(KEYS.threads, threadsDB);
-        input.value = "";
-        renderThreads();
+      });
+      if (!target || !targetKey) return;
+
+      target.status = "approved";
+      target.approvedAt = nowStr();
+      target.text = "[ĐÃ DUYỆT] Thẻ " + target.telco + " " + formatVND(target.amount) + " hợp lệ cho " + target.accTitle + ".";
+
+      threadsDB[targetKey].push({
+        id: "deliv-" + Date.now(),
+        sender: "traidz",
+        role: "admin",
+        type: "delivery",
+        time: nowStr(),
+        accId: target.accId,
+        accTitle: target.accTitle,
+        accUser: target.accUser,
+        accPass: target.accPass,
+        text: "🎉 Admin đã duyệt thẻ! Đây là tài khoản & mật khẩu " + target.accTitle + " của bạn:"
+      });
+
+      await persistStateToCloud();
+      updatePendingBadge();
+      renderCards();
+      showAdminRecords();
+      if (document.getElementById("chatOverlay").classList.contains("show") && activeThreadKey === targetKey) {
         renderMessages();
       }
+      showToast("✅ Đã duyệt & gửi TK/MK vào chat!");
+    }
 
-      function showAdminRecords() {
-        document.getElementById("adminLockView").style.display = "none";
-        document.getElementById("adminContentView").style.display = "block";
-        const records = [];
-        Object.entries(threadsDB).forEach(function (entry) {
-          const k = entry[0];
-          (entry[1] || []).forEach(function (m) {
-            if (m.type === "card_record") records.push(Object.assign({ threadKey: k }, m));
-          });
-        });
-        const list = document.getElementById("adminCardList");
-        if (!records.length) {
-          list.innerHTML = '<div class="history-item">Chưa có thẻ nào được lưu trong các luồng chat.</div>';
-          return;
-        }
-        list.innerHTML = records.reverse().map(function (r) {
-          return '<div class="history-item">' +
-            '<div><strong style="color:var(--cyan);">' + escapeHtml(r.threadKey) + '</strong> • ' + escapeHtml(r.time) + '</div>' +
-            '<div>Người gửi: <strong>' + escapeHtml(r.sender) + '</strong> • ' + escapeHtml(r.accTitle) + ' • ' + escapeHtml(r.telco) + ' ' + formatVND(r.amount) + '</div>' +
-            '<div style="color:var(--green);">TK: <strong>' + escapeHtml(r.accUser) + '</strong> | MK: <strong>' + escapeHtml(r.accPass) + '</strong></div>' +
-            '<div style="color:var(--yellow);">Seri: <strong>' + escapeHtml(r.seri) + '</strong> | Mã thẻ: <strong>' + escapeHtml(r.code) + '</strong></div>' +
-          '</div>';
-        }).join("");
-      }
-
-      document.getElementById("btnAuth").addEventListener("click", function () { openAuthModal(); });
-      document.getElementById("btnChat").addEventListener("click", function () { openChatModal(); });
-      document.getElementById("btnAdmin").addEventListener("click", function () {
-        document.getElementById("adminCode").value = "";
-        document.getElementById("adminMsg").textContent = "";
-        if (adminUnlocked) {
-          showAdminRecords();
-        } else {
-          document.getElementById("adminLockView").style.display = "block";
-          document.getElementById("adminContentView").style.display = "none";
-        }
-        document.getElementById("adminOverlay").classList.add("show");
-      });
-
-      document.getElementById("closeAuth").addEventListener("click", function () { document.getElementById("authOverlay").classList.remove("show"); pendingBuyAccId = null; });
-      document.getElementById("closePay").addEventListener("click", function () { document.getElementById("payOverlay").classList.remove("show"); });
-      document.getElementById("closeChat").addEventListener("click", function () { document.getElementById("chatOverlay").classList.remove("show"); });
-      document.getElementById("closeAdmin").addEventListener("click", function () { document.getElementById("adminOverlay").classList.remove("show"); });
-
-      document.getElementById("tabLogin").addEventListener("click", function () { switchAuthTab("login"); });
-      document.getElementById("tabRegister").addEventListener("click", function () { switchAuthTab("register"); });
-      document.getElementById("authSubmitBtn").addEventListener("click", submitAuth);
-      document.getElementById("logoutBtn").addEventListener("click", function () {
-        session = { username: "guest", role: "user" };
-        adminUnlocked = false;
-        pendingBuyAccId = null;
-        saveJSON(KEYS.session, session);
-        updateSessionBar();
-        renderCards();
-        document.getElementById("authOverlay").classList.remove("show");
-      });
-
-      document.getElementById("verifyBtn").addEventListener("click", verifyCard);
-      document.getElementById("openSavedThreadBtn").addEventListener("click", function () {
-        document.getElementById("payOverlay").classList.remove("show");
-        openChatModal(activeThreadKey);
-      });
-
-      document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
-      document.getElementById("chatInput").addEventListener("keydown", function (e) {
-        if (e.key === "Enter") sendChatMessage();
-      });
-
-      ["seri", "code"].forEach(function (id) {
-        document.getElementById(id).addEventListener("input", function (e) {
-          e.target.value = e.target.value.replace(/\D/g, "");
-        });
-      });
-
-      document.querySelectorAll("[data-copy]").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          const text = document.getElementById(btn.getAttribute("data-copy")).textContent;
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).catch(function () {});
+    async function rejectCardRequest(recordId) {
+      let target = null;
+      let targetKey = null;
+      Object.entries(threadsDB).forEach(([k, msgs]) => {
+        (msgs || []).forEach((m) => {
+          if (m.type === "card_record" && m.id === recordId) {
+            target = m;
+            targetKey = k;
           }
-          btn.textContent = "Đã copy";
-          setTimeout(function () { btn.textContent = "Copy"; }, 1000);
         });
       });
+      if (!target || !targetKey) return;
 
-      document.getElementById("unlockAdminBtn").addEventListener("click", function () {
-        const val = document.getElementById("adminCode").value;
-        const msg = document.getElementById("adminMsg");
-        if (!isAdminCodeValid(val)) {
-          msg.className = "msg err";
-          msg.textContent = "❌ Sai mã Admin!";
-          return shakeModal("adminModal");
+      target.status = "rejected";
+      target.rejectedAt = nowStr();
+      target.text = "[TỪ CHỐI] Thẻ " + target.telco + " " + formatVND(target.amount) + " chưa hợp lệ hoặc không sử dụng được.";
+
+      threadsDB[targetKey].push({
+        id: "rej-" + Date.now(),
+        sender: "traidz",
+        role: "admin",
+        type: "rejected_notice",
+        time: nowStr(),
+        text: "❌ Yêu cầu nạp thẻ cho " + target.accTitle + " đã bị từ chối. Vui lòng kiểm tra lại thẻ hoặc liên hệ shop."
+      });
+
+      await persistStateToCloud();
+      updatePendingBadge();
+      renderCards();
+      showAdminRecords();
+      if (document.getElementById("chatOverlay").classList.contains("show") && activeThreadKey === targetKey) {
+        renderMessages();
+      }
+    }
+
+    function getVisibleKeys() {
+      const keys = Object.keys(threadsDB);
+      if (isAdmin()) return keys;
+      return keys.filter((k) => k.indexOf(session.username + ":") === 0 || k === "guest:general");
+    }
+
+    function openChatModal(preferredKey) {
+      const keys = getVisibleKeys();
+      if (!keys.length) {
+        const def = session.username + ":general";
+        threadsDB[def] = [];
+        keys.push(def);
+      }
+      activeThreadKey = (preferredKey && keys.includes(preferredKey)) ? preferredKey : keys[0];
+      document.getElementById("chatScopeNote").textContent = isAdmin()
+        ? "👑 Admin: Xem toàn bộ luồng chat (Seri/Mã thẻ chỉ hiện đầy đủ trong Admin)"
+        : "Hội thoại của: " + session.username + " • TK/MK hiện trong chat sau khi Admin duyệt";
+      renderThreads();
+      renderMessages();
+      openOverlay("chatOverlay");
+    }
+
+    function renderThreads() {
+      const keys = getVisibleKeys();
+      const list = document.getElementById("threadList");
+      list.innerHTML = keys.map((k) => {
+        const count = (threadsDB[k] || []).length;
+        const activeClass = k === activeThreadKey ? "active" : "";
+        return '<button class="thread-item ' + activeClass + '" type="button" data-thread="' + escapeHtml(k) + '">' +
+          '<div><strong>' + escapeHtml(k) + '</strong></div>' +
+          '<div style="color:#d8b4fe;font-size:0.74rem;">' + count + ' tin nhắn</div>' +
+        '</button>';
+      }).join("");
+      list.querySelectorAll(".thread-item").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeThreadKey = btn.getAttribute("data-thread");
+          renderThreads();
+          renderMessages();
+        });
+      });
+    }
+
+    function renderMessages() {
+      const box = document.getElementById("chatMessages");
+      const msgs = threadsDB[activeThreadKey] || [];
+      box.innerHTML = msgs.map((m) => {
+        let cls = m.sender === "traidz" ? "admin-msg" : "";
+        if (m.type === "card_record") cls = "card-msg";
+        if (m.type === "delivery") cls = "delivery-msg";
+        if (m.type === "rejected_notice") cls = "rejected-msg";
+
+        let extraHtml = "";
+        if (m.type === "card_record") {
+          const st = m.status || "approved";
+          const label = st === "pending" ? "⏳ Chờ duyệt" : (st === "approved" ? "✅ Đã duyệt" : "❌ Từ chối");
+          extraHtml = '<div class="card-mask">' + label + ' • ' + escapeHtml(m.telco) + ' • Seri: •••••••• • Mã thẻ: ••••••••</div>';
+        } else if (m.type === "delivery") {
+          extraHtml = '<div class="acc-box">✅ TK: <strong>' + escapeHtml(m.accUser) + '</strong> • MK: <strong>' + escapeHtml(m.accPass) + '</strong></div>';
         }
-        adminUnlocked = true;
-        updateSessionBar();
-        renderCards();
-        showAdminRecords();
-      });
+        return '<div class="bubble ' + cls + '">' +
+          '<div class="meta"><strong>' + escapeHtml(m.sender) + '</strong> • ' + escapeHtml(m.time) + '</div>' +
+          '<div>' + escapeHtml(m.text) + '</div>' + extraHtml +
+        '</div>';
+      }).join("") || '<div class="bubble"><div class="meta">Hệ thống</div>Chưa có tin nhắn.</div>';
+      box.scrollTop = box.scrollHeight;
+    }
 
-      document.getElementById("clearCardsBtn").addEventListener("click", function () {
-        threadsDB = { "guest:general": [{ id: "m-reset", sender: "system", type: "note", time: nowStr(), text: "Đã reset kho lưu trữ chat." }] };
-        saveJSON(KEYS.threads, threadsDB);
-        renderCards();
-        showAdminRecords();
+    async function sendChatMessage() {
+      const input = document.getElementById("chatInput");
+      const text = input.value.trim();
+      if (!text || !activeThreadKey) return;
+      if (!threadsDB[activeThreadKey]) threadsDB[activeThreadKey] = [];
+      threadsDB[activeThreadKey].push({
+        id: "msg-" + Date.now(),
+        sender: session.username,
+        role: session.role,
+        type: "chat",
+        time: nowStr(),
+        text
       });
+      input.value = "";
+      await persistStateToCloud();
+      renderThreads();
+      renderMessages();
+    }
 
+    function showAdminRecords() {
+      document.getElementById("adminLockView").style.display = "none";
+      document.getElementById("adminContentView").style.display = "block";
+      const records = getAllCardRecords();
+      const pendingCount = records.filter((r) => r.status === "pending").length;
+      document.getElementById("adminSummary").textContent =
+        "👑 Đã mở khóa • Tổng: " + records.length + " thẻ • Đang chờ duyệt: " + pendingCount;
+
+      const list = document.getElementById("adminCardList");
+      if (!records.length) {
+        list.innerHTML = '<div class="history-item">Chưa có yêu cầu nạp thẻ nào trong các luồng chat.</div>';
+        return;
+      }
+      const statusOrder = { pending: 0, rejected: 1, approved: 2 };
+      const sorted = records.slice().sort((a, b) => (statusOrder[a.status] ?? 9) - (statusOrder[b.status] ?? 9));
+
+      list.innerHTML = sorted.map((r) => {
+        const st = r.status || "approved";
+        const stText = st === "pending" ? "⏳ Chờ duyệt" : (st === "approved" ? "✅ Đã duyệt" : "❌ Từ chối");
+        const actionsHtml = st === "pending"
+          ? '<div class="admin-actions">' +
+              '<button class="btn-approve" type="button" data-approve="' + escapeHtml(r.id) + '">✅ Duyệt &amp; Gửi TK/MK vào chat</button>' +
+              '<button class="btn-danger" type="button" data-reject="' + escapeHtml(r.id) + '">❌ Từ chối</button>' +
+            '</div>'
+          : "";
+
+        return '<div class="history-item">' +
+          '<div><strong style="color:#e0aaff;">' + escapeHtml(r.threadKey) + '</strong> • ' + escapeHtml(r.time) +
+            '<span class="status-tag ' + st + '">' + stText + '</span></div>' +
+          '<div>Người gửi: <strong>' + escapeHtml(r.sender) + '</strong> • ' + escapeHtml(r.accTitle) + ' • ' + escapeHtml(r.telco) + ' ' + formatVND(r.amount) + '</div>' +
+          '<div style="color:#f0abfc;">Seri: <strong>' + escapeHtml(r.seri) + '</strong> | Mã thẻ: <strong>' + escapeHtml(r.code) + '</strong></div>' +
+          '<div style="color:var(--green);">TK chuẩn bị gửi: <strong>' + escapeHtml(r.accUser) + '</strong> | MK: <strong>' + escapeHtml(r.accPass) + '</strong></div>' +
+          actionsHtml +
+        '</div>';
+      }).join("");
+
+      list.querySelectorAll("[data-approve]").forEach((btn) => {
+        btn.addEventListener("click", () => approveCardRequest(btn.getAttribute("data-approve")));
+      });
+      list.querySelectorAll("[data-reject]").forEach((btn) => {
+        btn.addEventListener("click", () => rejectCardRequest(btn.getAttribute("data-reject")));
+      });
+    }
+
+    // Event bindings
+    document.getElementById("enterShopBtn").addEventListener("click", () => closeOverlay("introOverlay"));
+    document.getElementById("btnGuide").addEventListener("click", () => openOverlay("introOverlay"));
+    document.getElementById("btnAuth").addEventListener("click", () => openAuthModal());
+    document.getElementById("btnChat").addEventListener("click", () => openChatModal());
+    document.getElementById("btnAdmin").addEventListener("click", () => {
+      document.getElementById("adminCode").value = "";
+      document.getElementById("adminMsg").textContent = "";
+      if (adminUnlocked) {
+        showAdminRecords();
+      } else {
+        document.getElementById("adminLockView").style.display = "block";
+        document.getElementById("adminContentView").style.display = "none";
+      }
+      openOverlay("adminOverlay");
+    });
+
+    document.getElementById("closeAuth").addEventListener("click", () => closeOverlay("authOverlay", () => { pendingBuyAccId = null; }));
+    document.getElementById("closePay").addEventListener("click", () => closeOverlay("payOverlay"));
+    document.getElementById("closeChat").addEventListener("click", () => closeOverlay("chatOverlay"));
+    document.getElementById("closeAdmin").addEventListener("click", () => closeOverlay("adminOverlay"));
+
+    ["authOverlay", "payOverlay", "chatOverlay", "adminOverlay"].forEach((id) => {
+      document.getElementById(id).addEventListener("click", (e) => {
+        if (e.target.id === id) {
+          closeOverlay(id, id === "authOverlay" ? () => { pendingBuyAccId = null; } : null);
+        }
+      });
+    });
+
+    document.getElementById("tabLogin").addEventListener("click", () => switchAuthTab("login"));
+    document.getElementById("tabRegister").addEventListener("click", () => switchAuthTab("register"));
+    document.getElementById("authSubmitBtn").addEventListener("click", submitAuth);
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      const wasAdmin = isAdmin();
+      session = { username: "guest", role: "user" };
+      adminUnlocked = false;
+      pendingBuyAccId = null;
+      if (wasAdmin) await sendAdminHeartbeat(false);
+      syncAdminHeartbeatLoop();
       updateSessionBar();
       renderCards();
-    })();
+      closeOverlay("authOverlay");
+    });
+
+    document.getElementById("verifyBtn").addEventListener("click", verifyCard);
+    document.getElementById("openSavedThreadBtn").addEventListener("click", () => {
+      const target = activeThreadKey;
+      closeOverlay("payOverlay", () => openChatModal(target));
+    });
+
+    document.getElementById("sendChatBtn").addEventListener("click", sendChatMessage);
+    document.getElementById("chatInput").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") sendChatMessage();
+    });
+
+    ["seri", "code"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", (e) => {
+        e.target.value = e.target.value.replace(/\D/g, "");
+      });
+    });
+
+    document.querySelectorAll("[data-copy]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const text = document.getElementById(btn.getAttribute("data-copy")).textContent;
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        btn.textContent = "Đã copy";
+        setTimeout(() => { btn.textContent = "Copy"; }, 1000);
+      });
+    });
+
+    document.getElementById("unlockAdminBtn").addEventListener("click", () => {
+      const val = document.getElementById("adminCode").value;
+      const msg = document.getElementById("adminMsg");
+      if (!isAdminCodeValid(val)) {
+        msg.className = "msg err";
+        msg.textContent = "❌ Sai mã Admin!";
+        return shakeModal("adminModal");
+      }
+      adminUnlocked = true;
+      updateSessionBar();
+      syncAdminHeartbeatLoop();
+      renderCards();
+      showAdminRecords();
+    });
+
+    document.getElementById("clearCardsBtn").addEventListener("click", async () => {
+      threadsDB = {
+        "guest:general": [{ id: "m-reset", sender: "system", type: "note", time: nowStr(), text: "Đã reset kho lưu trữ chat." }]
+      };
+      await persistStateToCloud();
+      updatePendingBadge();
+      renderCards();
+      showAdminRecords();
+      showToast("Đã xóa dữ liệu thẻ/chat!");
+    });
+
+    window.addEventListener("beforeunload", () => {
+      if (isAdmin()) sendAdminHeartbeat(false);
+    });
+
+    setInterval(updateAdminPresenceBadge, 5000);
+
+    // Startup
+    spawnEmbers();
+    updateSessionBar();
+    renderCards();
+    openOverlay("introOverlay");
+    initCloudSync();
   </script>
 </body>
 </html>
