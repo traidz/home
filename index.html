@@ -158,11 +158,24 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
+      transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .card:hover {
       border-color: #d500f9;
       box-shadow: 0 0 22px rgba(213, 0, 249, 0.42);
+    }
+
+    .card.sold-out {
+      opacity: 0.65;
+      border-color: rgba(255, 59, 154, 0.5);
+      cursor: not-allowed;
+      filter: grayscale(25%);
+    }
+
+    .card.sold-out:hover {
+      border-color: rgba(255, 59, 154, 0.7);
+      box-shadow: 0 0 14px rgba(255, 59, 154, 0.25);
     }
 
     .badge {
@@ -181,6 +194,8 @@
 
     .badge.vip { border-color: #f0abfc; color: #f5d0fe; background: rgba(213, 0, 249, 0.22); }
     .badge.hot { border-color: #d500f9; color: #ffffff; background: rgba(191, 0, 255, 0.3); }
+    .badge.venom { border-color: #00ff9d; color: #00ff9d; background: rgba(0, 255, 157, 0.15); }
+    .badge.soldout { border-color: #ff3b9a; color: #ff99cc; background: rgba(255, 59, 154, 0.2); }
 
     .card h3 { font-size: 1.06rem; margin-bottom: 4px; line-height: 1.35; color: #ffffff; }
     .cat { font-size: 0.8rem; color: #d8b4fe; margin-bottom: 8px; }
@@ -199,6 +214,7 @@
     .acc-meta.pending { border-style: solid; border-color: #e879f9; background: rgba(213, 0, 249, 0.14); color: #f5d0fe; }
     .acc-meta.rejected { border-style: solid; border-color: var(--red); background: rgba(255, 59, 154, 0.14); color: #ffb8d9; }
     .acc-meta.bought { border-style: solid; border-color: var(--green); background: rgba(0, 255, 157, 0.1); color: var(--green); }
+    .acc-meta.soldout-box { border-style: solid; border-color: var(--red); background: rgba(255, 59, 154, 0.18); color: #ff99cc; font-weight: 800; text-align: center; }
 
     .overlay {
       position: fixed;
@@ -474,7 +490,7 @@
   <div class="container">
     <header>
       <div class="fire-logo">ShopTraidzMod67</div>
-      <div class="subtitle">Hệ Thống Bán Acc Tự Động • Lưu dữ liệu 24 giờ</div>
+      <div class="subtitle">Hệ Thống Bán Acc Tự Động • Lưu trữ vĩnh viễn</div>
       <div class="status-strip">
         <div class="auth-pill offline" id="sessionBar">
           <span class="dot gray"></span> Offline
@@ -494,8 +510,8 @@
     </header>
 
     <div class="section-head">
-      <span id="accCountLabel">Đang hiển thị 9 tài khoản</span>
-      <span>Gửi thẻ chờ Admin duyệt → Nhận TK/MK trong chat</span>
+      <span id="accCountLabel">Đang hiển thị 10 tài khoản</span>
+      <span>Gửi thẻ chờ Admin duyệt → Nhận TK/MK trong chat (Đã mua tự động hiện Hết hàng)</span>
     </div>
 
     <div class="grid" id="accGrid"></div>
@@ -511,7 +527,7 @@
       <div class="step-list">
         <div class="step-item">
           <div class="step-num">1</div>
-          <div><strong>Đăng ký / Đăng nhập tài khoản:</strong> Tài khoản &amp; phiên đăng nhập được giữ trong 24 giờ khi tải lại trang.</div>
+          <div><strong>Đăng ký / Đăng nhập tài khoản:</strong> Tài khoản &amp; dữ liệu được lưu trữ vĩnh viễn trên trình duyệt và đồng bộ hệ thống.</div>
         </div>
         <div class="step-item">
           <div class="step-num">2</div>
@@ -519,11 +535,11 @@
         </div>
         <div class="step-item">
           <div class="step-num">3</div>
-          <div><strong>Chờ Admin TraiDZ duyệt thẻ:</strong> Đơn chờ duyệt được giữ lại sau khi tải lại trang.</div>
+          <div><strong>Chờ Admin TraiDZ duyệt thẻ:</strong> Đơn chờ duyệt được giữ lại vĩnh viễn sau khi tải lại trang.</div>
         </div>
         <div class="step-item">
           <div class="step-num">4</div>
-          <div><strong>Nhận TK/MK trong Hộp lịch sử Lưu Trữ (Chat):</strong> Sau khi duyệt, TK &amp; MK hiện ngay trong chat.</div>
+          <div><strong>Nhận TK/MK trong Hộp lịch sử Lưu Trữ (Chat):</strong> Sau khi duyệt, acc tự động chuyển sang trạng thái <strong>Hết hàng</strong> đối với người khác.</div>
         </div>
       </div>
       <button class="btn-primary" type="button" id="enterShopBtn">ĐÃ HIỂU • VÀO SHOP NGAY</button>
@@ -653,7 +669,8 @@
       { id: 6, title: "Acc Cyborg V4 Full Gear", category: "Cyborg V4", price: 50000, badge: "HOT 50K", cls: "hot", user: "XxVict0riaMagicDance", pass: "nguyencongthanh" },
       { id: 7, title: "Acc dùng T-Rex Thỏ V3", category: "T-Rex V3", price: 100000, badge: "VIP", cls: "vip", user: "XxOwen_LightXX1985", pass: "lovuong67" },
       { id: 8, title: "Acc Human V4 Full Gear Kitsune", category: "Human V4", price: 200000, badge: "VIP", cls: "vip", user: "Reagan_farley050", pass: "freefire" },
-      { id: 9, title: "Acc Tộc Rồng V4 Full Gear", category: "Tộc Rồng V4", price: 400000, badge: "SIÊU VIP", cls: "vip", user: "IngramLille1808", pass: "nguyencongthanh" }
+      { id: 9, title: "Acc Tộc Rồng V4 Full Gear", category: "Tộc Rồng V4", price: 400000, badge: "SIÊU VIP", cls: "vip", user: "IngramLille050", pass: "nguyencongthanh" },
+      { id: 10, title: "Acc có trái Venom Rework", category: "Venom Rework", price: 500000, badge: "SIÊU PHẨM", cls: "venom", user: "VenomRework_VIP", pass: "traidzmod67" }
     ];
 
     const RULES = {
@@ -662,8 +679,7 @@
       vinaphone: { seri: [14], code: [14], name: "Vinaphone" }
     };
 
-    const TTL_24H_MS = 24 * 60 * 60 * 1000;
-    const STORAGE_KEY = "shoptraidzmod67_state_24h_v1";
+    const STORAGE_KEY = "shoptraidzmod67_state_permanent_v1";
     const appId = typeof __app_id !== "undefined" ? __app_id : "shoptraidzmod67";
     const ADMIN_ONLINE_WINDOW_MS = 25000;
     const HEARTBEAT_INTERVAL_MS = 8000;
@@ -689,7 +705,7 @@
           role: "system",
           type: "note",
           time: new Date().toLocaleString("vi-VN"),
-          text: "Chào mừng đến ShopTraidzMod67. Dữ liệu được giữ lại 24 giờ khi tải lại trang."
+          text: "Chào mừng đến ShopTraidzMod67. Dữ liệu và trạng thái Hết hàng được lưu trữ vĩnh viễn."
         }
       ]
     };
@@ -697,6 +713,7 @@
     let usersDB = structuredClone(DEFAULT_USERS);
     let session = { username: "guest", role: "user" };
     let threadsDB = structuredClone(DEFAULT_THREADS);
+    let soldOutMap = {}; // { [accId]: { buyer, soldAt } }
     let adminUnlocked = false;
 
     let selectedAcc = null;
@@ -704,51 +721,60 @@
     let authMode = "login";
     let activeThreadKey = null;
 
-    function loadLocal24hState() {
+    function loadPermanentState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem("shoptraidzmod67_state_24h_v1");
         if (!raw) return;
         const parsed = JSON.parse(raw);
-        if (!parsed || !parsed.expiresAt || Date.now() > Number(parsed.expiresAt)) {
-          localStorage.removeItem(STORAGE_KEY);
-          return;
-        }
+        if (!parsed) return;
         if (parsed.usersDB && typeof parsed.usersDB === "object") {
           usersDB = { ...DEFAULT_USERS, ...parsed.usersDB };
         }
         if (parsed.threadsDB && typeof parsed.threadsDB === "object") {
           threadsDB = parsed.threadsDB;
         }
+        if (parsed.soldOutMap && typeof parsed.soldOutMap === "object") {
+          soldOutMap = parsed.soldOutMap;
+        }
         if (parsed.session && parsed.session.username) {
           session = parsed.session;
         }
         adminUnlocked = Boolean(parsed.adminUnlocked);
+        rebuildSoldOutFromThreads();
       } catch (err) {
-        console.error("Local 24h load error:", err);
+        console.error("Permanent load error:", err);
       }
     }
 
-    function saveLocal24hState() {
+    function savePermanentState() {
       try {
-        const existingRaw = localStorage.getItem(STORAGE_KEY);
-        let expiresAt = Date.now() + TTL_24H_MS;
-        if (existingRaw) {
-          const existing = JSON.parse(existingRaw);
-          if (existing && Number(existing.expiresAt) > Date.now()) {
-            expiresAt = Number(existing.expiresAt);
-          }
-        }
         localStorage.setItem(STORAGE_KEY, JSON.stringify({
-          expiresAt,
+          permanent: true,
           savedAt: Date.now(),
           usersDB,
           threadsDB,
+          soldOutMap,
           session,
           adminUnlocked
         }));
       } catch (err) {
-        console.error("Local 24h save error:", err);
+        console.error("Permanent save error:", err);
       }
+    }
+
+    function rebuildSoldOutFromThreads() {
+      Object.entries(threadsDB).forEach(([k, msgs]) => {
+        (msgs || []).forEach((m) => {
+          if (m.type === "card_record" && m.status === "approved" && m.accId) {
+            if (!soldOutMap[m.accId]) {
+              soldOutMap[m.accId] = {
+                buyer: m.sender || k.split(":")[0],
+                soldAt: m.approvedAt || m.time || nowStr()
+              };
+            }
+          }
+        });
+      });
     }
 
     function showToast(text) {
@@ -826,12 +852,13 @@
     }
 
     async function persistState() {
-      saveLocal24hState();
+      savePermanentState();
       if (!db || !currentUser || !cloudDocRef) return;
       try {
         await setDoc(cloudDocRef, {
           usersDB,
           threadsDB,
+          soldOutMap,
           updatedAt: Date.now()
         }, { merge: true });
       } catch (err) {
@@ -867,7 +894,11 @@
             if (data.threadsDB && typeof data.threadsDB === "object") {
               threadsDB = { ...threadsDB, ...data.threadsDB };
             }
-            saveLocal24hState();
+            if (data.soldOutMap && typeof data.soldOutMap === "object") {
+              soldOutMap = { ...soldOutMap, ...data.soldOutMap };
+            }
+            rebuildSoldOutFromThreads();
+            savePermanentState();
             updatePendingBadge();
             renderCards();
             if (document.getElementById("chatOverlay").classList.contains("show")) {
@@ -919,7 +950,7 @@
               const st = m.status || "approved";
               const prev = map[m.accId];
               if (!prev || prev.status !== "approved") {
-                map[m.accId] = { status: st, user: m.accUser, pass: m.accPass, threadKey: k };
+                map[m.accId] = { status: st, user: m.accUser, pass: m.accPass, threadKey: k, buyer: m.sender };
               }
             }
           }
@@ -938,7 +969,7 @@
       if (isLoggedIn()) {
         el.className = "auth-pill online";
         const roleTag = isAdmin() ? ' • <span class="role-admin">ADMIN</span>' : "";
-        el.innerHTML = '<span class="dot green"></span> <strong>' + escapeHtml(session.username) + '</strong> • Online • Lưu 24h' + roleTag;
+        el.innerHTML = '<span class="dot green"></span> <strong>' + escapeHtml(session.username) + '</strong> • Online • Lưu vĩnh viễn' + roleTag;
       } else {
         el.className = "auth-pill offline";
         el.innerHTML = '<span class="dot gray"></span> Offline';
@@ -954,9 +985,21 @@
 
       grid.innerHTML = ACCOUNTS.map((acc) => {
         const info = statusMap[acc.id];
+        const soldInfo = soldOutMap[acc.id];
+        const isSoldToSomeoneElse = Boolean(soldInfo && (!info || info.status !== "approved"));
+        const isSoldOutForCard = Boolean(soldInfo && (!isAdmin() && (!info || info.status !== "approved")));
+
+        let badgeHtml = '<div class="badge ' + acc.cls + '">' + escapeHtml(acc.badge) + '</div>';
         let metaHtml = '<div class="acc-meta">Đã ẩn thông tin • Gửi thẻ chờ Admin duyệt</div>';
-        if (info) {
+        let cardCls = "card";
+
+        if (soldInfo && (!info || info.status !== "approved")) {
+          cardCls = isAdmin() ? "card" : "card sold-out";
+          badgeHtml = '<div class="badge soldout">HẾT HÀNG</div>';
+          metaHtml = '<div class="acc-meta soldout-box">ĐÃ CÓ NGƯỜI MUA • HẾT HÀNG' + (isAdmin() ? ' (' + escapeHtml(soldInfo.buyer) + ')' : '') + '</div>';
+        } else if (info) {
           if (info.status === "approved") {
+            badgeHtml = '<div class="badge soldout">ĐÃ BÁN (HẾT HÀNG)</div>';
             metaHtml = '<div class="acc-meta bought">Đã duyệt • TK: <strong>' + escapeHtml(info.user) + '</strong> • MK: <strong>' + escapeHtml(info.pass) + '</strong></div>';
           } else if (info.status === "pending") {
             metaHtml = '<div class="acc-meta pending">Đang chờ Admin duyệt thẻ...</div>';
@@ -964,10 +1007,11 @@
             metaHtml = '<div class="acc-meta rejected">Thẻ bị từ chối • Bấm để gửi lại</div>';
           }
         }
+
         return (
-          '<div class="card" data-acc-id="' + acc.id + '">' +
+          '<div class="' + cardCls + '" data-acc-id="' + acc.id + '" data-sold-out="' + (isSoldToSomeoneElse ? "1" : "0") + '">' +
             '<div>' +
-              '<div class="badge ' + acc.cls + '">' + escapeHtml(acc.badge) + '</div>' +
+              badgeHtml +
               '<h3>' + escapeHtml(acc.title) + '</h3>' +
               '<div class="cat">' + escapeHtml(acc.category) + '</div>' +
               '<div class="price">' + formatVND(acc.price) + '</div>' +
@@ -980,6 +1024,11 @@
       grid.querySelectorAll(".card").forEach((el) => {
         el.addEventListener("click", () => {
           const accId = Number(el.getAttribute("data-acc-id"));
+          const isSold = el.getAttribute("data-sold-out") === "1";
+          if (isSold && !isAdmin()) {
+            showToast("Tài khoản này đã có người mua (Hết hàng)!");
+            return;
+          }
           if (!isLoggedIn()) {
             pendingBuyAccId = accId;
             openAuthModal("Vui lòng đăng nhập hoặc đăng ký trước khi gửi thẻ!");
@@ -1045,7 +1094,7 @@
         session = { username: u, role };
         await persistState();
         msg.className = "msg ok";
-        msg.textContent = "Đăng ký thành công (" + u + ") • Đã lưu 24h!";
+        msg.textContent = "Đăng ký thành công (" + u + ") • Đã lưu vĩnh viễn!";
         finishLogin();
         return;
       }
@@ -1058,7 +1107,7 @@
       session = { username: found.username, role: found.role || (found.username === "traidz" ? "admin" : "user") };
       await persistState();
       msg.className = "msg ok";
-      msg.textContent = "Đăng nhập thành công (" + session.username + ") • Đã lưu 24h!";
+      msg.textContent = "Đăng nhập thành công (" + session.username + ") • Đã lưu vĩnh viễn!";
       finishLogin();
     }
 
@@ -1081,6 +1130,9 @@
         document.getElementById("resUser").textContent = selectedAcc.user;
         document.getElementById("resPass").textContent = selectedAcc.pass;
         resultBox.classList.add("show");
+      } else if (soldOutMap[selectedAcc.id] && !isAdmin()) {
+        document.getElementById("payMsg").className = "msg err";
+        document.getElementById("payMsg").textContent = "Tài khoản này đã có người mua (Hết hàng).";
       } else if (info && info.status === "pending") {
         document.getElementById("payMsg").className = "msg wait";
         document.getElementById("payMsg").textContent = "Thẻ của bạn đang chờ Admin duyệt. TK/MK sẽ gửi vào chat sau khi duyệt.";
@@ -1092,6 +1144,12 @@
       if (!selectedAcc) return;
       if (!isLoggedIn()) {
         closeOverlay("payOverlay", () => openAuthModal("Vui lòng đăng nhập trước khi gửi thẻ!"));
+        return;
+      }
+      if (soldOutMap[selectedAcc.id] && !isAdmin()) {
+        const msg = document.getElementById("payMsg");
+        msg.className = "msg err";
+        msg.textContent = "Tài khoản này đã hết hàng! Không thể gửi thẻ.";
         return;
       }
       const telco = document.getElementById("telco").value;
@@ -1144,7 +1202,7 @@
 
       await persistState();
       msg.className = "msg wait";
-      msg.textContent = "Đã gửi yêu cầu đến Admin TraiDZ! Đơn chờ duyệt đã được lưu 24h.";
+      msg.textContent = "Đã gửi yêu cầu đến Admin TraiDZ! Đơn chờ duyệt đã được lưu vĩnh viễn.";
       updatePendingBadge();
       renderCards();
     }
@@ -1166,6 +1224,13 @@
       target.approvedAt = nowStr();
       target.text = "[ĐÃ DUYỆT] Thẻ " + target.telco + " " + formatVND(target.amount) + " hợp lệ cho " + target.accTitle + ".";
 
+      if (target.accId) {
+        soldOutMap[target.accId] = {
+          buyer: target.sender || targetKey.split(":")[0],
+          soldAt: target.approvedAt
+        };
+      }
+
       threadsDB[targetKey].push({
         id: "deliv-" + Date.now(),
         sender: "traidz",
@@ -1186,7 +1251,7 @@
       if (document.getElementById("chatOverlay").classList.contains("show") && activeThreadKey === targetKey) {
         renderMessages();
       }
-      showToast("Đã duyệt & gửi TK/MK vào chat!");
+      showToast("Đã duyệt, gửi TK/MK & đánh dấu HẾT HÀNG vĩnh viễn!");
     }
 
     async function rejectCardRequest(recordId) {
@@ -1240,7 +1305,7 @@
       activeThreadKey = (preferredKey && keys.includes(preferredKey)) ? preferredKey : keys[0];
       document.getElementById("chatScopeNote").textContent = isAdmin()
         ? "Admin: Xem toàn bộ luồng chat"
-        : "Hội thoại của: " + session.username + " • Đã lưu 24h";
+        : "Hội thoại của: " + session.username + " • Đã lưu vĩnh viễn";
       renderThreads();
       renderMessages();
       openOverlay("chatOverlay");
@@ -1445,22 +1510,23 @@
 
     document.getElementById("clearCardsBtn").addEventListener("click", async () => {
       threadsDB = structuredClone(DEFAULT_THREADS);
+      soldOutMap = {};
       await persistState();
       updatePendingBadge();
       renderCards();
       showAdminRecords();
-      showToast("Đã xóa dữ liệu thẻ/chat!");
+      showToast("Đã xóa dữ liệu thẻ/chat và trạng thái hết hàng!");
     });
 
     window.addEventListener("beforeunload", () => {
-      saveLocal24hState();
+      savePermanentState();
       if (isAdmin()) sendAdminHeartbeat(false);
     });
 
     setInterval(updateAdminPresenceBadge, 5000);
 
     // Startup
-    loadLocal24hState();
+    loadPermanentState();
     updateSessionBar();
     renderCards();
     if (!isLoggedIn()) openOverlay("introOverlay");
